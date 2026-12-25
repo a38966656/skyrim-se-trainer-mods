@@ -1,0 +1,663 @@
+{
+  "id": "skyrimse.adventure-kit",
+  "version": "1.1.0",
+  "displayName": "Character",
+  "description": "Adjust health, stamina, magicka, damage, fall damage, max stats, perks, movement speed, jump height, game speed, shouts and dragon souls.",
+  "accessPolicy": "free",
+  "visibility": "public",
+  "discovery": "listed",
+  "required": false,
+  "runtime": {
+    "files": [
+      {
+        "path": "lua/defs.lua",
+        "runtime": "lua"
+      },
+      {
+        "path": "lua/hook.lua",
+        "runtime": "lua"
+      },
+      {
+        "path": "lua/main.lua",
+        "runtime": "lua"
+      },
+      {
+        "path": "lua/specs.lua",
+        "runtime": "lua"
+      },
+      {
+        "path": "lua/trainer_rt.lua",
+        "runtime": "lua"
+      }
+    ],
+    "runnables": [
+      {
+        "id": "enable",
+        "kind": "enable",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "enable"
+      },
+      {
+        "id": "disable",
+        "kind": "disable",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "disable"
+      },
+      {
+        "id": "unlimited-health-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "unlimited_health_on"
+      },
+      {
+        "id": "unlimited-health-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "unlimited_health_off"
+      },
+      {
+        "id": "unlimited-stamina-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "unlimited_stamina_on"
+      },
+      {
+        "id": "unlimited-stamina-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "unlimited_stamina_off"
+      },
+      {
+        "id": "unlimited-mana-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "unlimited_mana_on"
+      },
+      {
+        "id": "unlimited-mana-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "unlimited_mana_off"
+      },
+      {
+        "id": "one-hit-kill-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "one_hit_kill_on"
+      },
+      {
+        "id": "one-hit-kill-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "one_hit_kill_off"
+      },
+      {
+        "id": "unlimited-perks-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "unlimited_perks_on"
+      },
+      {
+        "id": "unlimited-perks-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "unlimited_perks_off"
+      },
+      {
+        "id": "super-speed-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "super_speed_on"
+      },
+      {
+        "id": "super-speed-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "super_speed_off"
+      },
+      {
+        "id": "instant-shout-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "instant_shout_on"
+      },
+      {
+        "id": "instant-shout-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "instant_shout_off"
+      },
+      {
+        "id": "unlimited-dragon-souls-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "unlimited_dragon_souls_on"
+      },
+      {
+        "id": "unlimited-dragon-souls-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "unlimited_dragon_souls_off"
+      },
+      {
+        "id": "add-perk",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "add_perk"
+      },
+      {
+        "id": "remove-perk",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "remove_perk"
+      },
+      {
+        "id": "beast-perks",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "beast_perks",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "string",
+              "enum": [
+                "off",
+                "15482",
+                "15483"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "no-fall-damage-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "no_fall_damage_on"
+      },
+      {
+        "id": "no-fall-damage-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "no_fall_damage_off"
+      },
+      {
+        "id": "set-perk-points",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "set_perk_points",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "points"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "points": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            }
+          }
+        }
+      },
+      {
+        "id": "set-max-health",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "set_max_health",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 100,
+              "maximum": 99999
+            }
+          }
+        }
+      },
+      {
+        "id": "set-max-magicka",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "set_max_magicka",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 100,
+              "maximum": 99999
+            }
+          }
+        }
+      },
+      {
+        "id": "set-max-stamina",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "set_max_stamina",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 100,
+              "maximum": 99999
+            }
+          }
+        }
+      },
+      {
+        "id": "set-movement-speed",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "set_movement_speed",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "multiplier"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "multiplier": {
+              "type": "number",
+              "minimum": 1.0,
+              "maximum": 10.0
+            }
+          }
+        }
+      },
+      {
+        "id": "set-jump-height",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "set_jump_height",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "multiplier"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "multiplier": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 10.0
+            }
+          }
+        }
+      },
+      {
+        "id": "set-game-speed",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "set_game_speed",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "factor"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "factor": {
+              "type": "number",
+              "minimum": 0.2,
+              "maximum": 5.0
+            }
+          }
+        }
+      }
+    ]
+  },
+  "frontend": {
+    "hosted": {
+      "schemaVersion": 1,
+      "groups": [
+        {
+          "id": "controls",
+          "label": "Character",
+          "widgets": [
+            {
+              "id": "unlimited-health",
+              "kind": "toggle",
+              "label": "Unlimited Health",
+              "write": {
+                "enableAction": "unlimited-health-on",
+                "disableAction": "unlimited-health-off"
+              }
+            },
+            {
+              "id": "unlimited-stamina",
+              "kind": "toggle",
+              "label": "Unlimited Stamina",
+              "write": {
+                "enableAction": "unlimited-stamina-on",
+                "disableAction": "unlimited-stamina-off"
+              }
+            },
+            {
+              "id": "unlimited-mana",
+              "kind": "toggle",
+              "label": "Unlimited Magicka",
+              "write": {
+                "enableAction": "unlimited-mana-on",
+                "disableAction": "unlimited-mana-off"
+              }
+            },
+            {
+              "id": "one-hit-kill",
+              "kind": "toggle",
+              "label": "One-Hit Kill",
+              "description": "Also affects followers. Enemies may require two hits.",
+              "write": {
+                "enableAction": "one-hit-kill-on",
+                "disableAction": "one-hit-kill-off"
+              }
+            },
+            {
+              "id": "no-fall-damage",
+              "kind": "toggle",
+              "label": "No Fall Damage",
+              "description": "Prevents damage taken from falling from heights.",
+              "write": {
+                "enableAction": "no-fall-damage-on",
+                "disableAction": "no-fall-damage-off"
+              }
+            }
+          ]
+        },
+        {
+          "id": "group-progression",
+          "label": "Progression & Stats",
+          "widgets": [
+            {
+              "id": "unlimited-perks",
+              "kind": "toggle",
+              "label": "Perk Point Reserve",
+              "description": "Turn off once the perk points have been granted.",
+              "write": {
+                "enableAction": "unlimited-perks-on",
+                "disableAction": "unlimited-perks-off"
+              }
+            },
+            {
+              "id": "set-perk-points",
+              "kind": "number",
+              "label": "Set Perk Points",
+              "description": "Sets your available perk points directly (0 to 255).",
+              "valueType": "integer",
+              "constraints": {
+                "minimum": 0,
+                "maximum": 255,
+                "step": 1
+              },
+              "presentation": {
+                "submitMode": "explicit",
+                "buttonLabel": "Set",
+                "defaultValue": 10
+              },
+              "write": {
+                "action": "set-perk-points",
+                "valueParameter": "points"
+              }
+            },
+            {
+              "id": "add-perk",
+              "kind": "action",
+              "label": "Add One Perk Point",
+              "action": {
+                "runnable": "add-perk"
+              }
+            },
+            {
+              "id": "remove-perk",
+              "kind": "action",
+              "label": "Remove One Perk Point",
+              "action": {
+                "runnable": "remove-perk"
+              }
+            },
+            {
+              "id": "set-max-health",
+              "kind": "number",
+              "label": "Set Max Health",
+              "description": "Sets your base maximum health value.",
+              "valueType": "number",
+              "constraints": {
+                "minimum": 100,
+                "maximum": 99999,
+                "step": 100
+              },
+              "presentation": {
+                "submitMode": "explicit",
+                "buttonLabel": "Set",
+                "defaultValue": 1000
+              },
+              "write": {
+                "action": "set-max-health",
+                "valueParameter": "value"
+              }
+            },
+            {
+              "id": "set-max-magicka",
+              "kind": "number",
+              "label": "Set Max Magicka",
+              "description": "Sets your base maximum magicka value.",
+              "valueType": "number",
+              "constraints": {
+                "minimum": 100,
+                "maximum": 99999,
+                "step": 100
+              },
+              "presentation": {
+                "submitMode": "explicit",
+                "buttonLabel": "Set",
+                "defaultValue": 1000
+              },
+              "write": {
+                "action": "set-max-magicka",
+                "valueParameter": "value"
+              }
+            },
+            {
+              "id": "set-max-stamina",
+              "kind": "number",
+              "label": "Set Max Stamina",
+              "description": "Sets your base maximum stamina value.",
+              "valueType": "number",
+              "constraints": {
+                "minimum": 100,
+                "maximum": 99999,
+                "step": 100
+              },
+              "presentation": {
+                "submitMode": "explicit",
+                "buttonLabel": "Set",
+                "defaultValue": 1000
+              },
+              "write": {
+                "action": "set-max-stamina",
+                "valueParameter": "value"
+              }
+            }
+          ]
+        },
+        {
+          "id": "group-movement",
+          "label": "Movement & World",
+          "widgets": [
+            {
+              "id": "super-speed",
+              "kind": "toggle",
+              "label": "Fast Movement",
+              "write": {
+                "enableAction": "super-speed-on",
+                "disableAction": "super-speed-off"
+              }
+            },
+            {
+              "id": "movement-speed-multiplier",
+              "kind": "number",
+              "label": "Movement Speed Multiplier",
+              "description": "Scales player movement speed. Set 1 to restore normal speed.",
+              "valueType": "number",
+              "constraints": {
+                "minimum": 1.0,
+                "maximum": 10.0,
+                "step": 0.5
+              },
+              "presentation": {
+                "submitMode": "explicit",
+                "buttonLabel": "Apply",
+                "defaultValue": 2.5
+              },
+              "write": {
+                "action": "set-movement-speed",
+                "valueParameter": "multiplier"
+              }
+            },
+            {
+              "id": "jump-height",
+              "kind": "number",
+              "label": "Jump Height Multiplier",
+              "description": "Multiplies jump height. Pair with No Fall Damage for safe landings; set 1 to restore.",
+              "valueType": "number",
+              "constraints": {
+                "minimum": 0.5,
+                "maximum": 10.0,
+                "step": 0.5
+              },
+              "presentation": {
+                "submitMode": "explicit",
+                "buttonLabel": "Apply",
+                "defaultValue": 2.0
+              },
+              "write": {
+                "action": "set-jump-height",
+                "valueParameter": "multiplier"
+              }
+            },
+            {
+              "id": "game-speed",
+              "kind": "number",
+              "label": "Game Speed",
+              "description": "Adjusts overall game simulation speed (0.2x to 5x). Set 1 to restore.",
+              "valueType": "number",
+              "constraints": {
+                "minimum": 0.2,
+                "maximum": 5.0,
+                "step": 0.2
+              },
+              "presentation": {
+                "submitMode": "explicit",
+                "buttonLabel": "Apply",
+                "defaultValue": 2.0
+              },
+              "write": {
+                "action": "set-game-speed",
+                "valueParameter": "factor"
+              }
+            }
+          ]
+        },
+        {
+          "id": "group-shouts-dragons",
+          "label": "Shouts & Dragons",
+          "widgets": [
+            {
+              "id": "instant-shout",
+              "kind": "toggle",
+              "label": "Shouts Without Cooldown",
+              "write": {
+                "enableAction": "instant-shout-on",
+                "disableAction": "instant-shout-off"
+              }
+            },
+            {
+              "id": "unlimited-dragon-souls",
+              "kind": "toggle",
+              "label": "Dragon Soul Reserve",
+              "description": "Requires at least one dragon soul. Turn off before unlocking shouts, or press R.",
+              "write": {
+                "enableAction": "unlimited-dragon-souls-on",
+                "disableAction": "unlimited-dragon-souls-off"
+              }
+            },
+            {
+              "id": "beast-perks",
+              "kind": "select",
+              "label": "Beast Form Perk Reserve",
+              "options": [
+                {
+                  "value": "off",
+                  "label": "Unchanged"
+                },
+                {
+                  "value": "15482",
+                  "label": "Keep One"
+                },
+                {
+                  "value": "15483",
+                  "label": "Keep Zero"
+                }
+              ],
+              "write": {
+                "action": "beast-perks",
+                "valueParameter": "value"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "gmstTitle": "Live-GMST-Suche & Editor (3.619 Einstellungen)",
+  "gmstSearch": "Stichwort (Jump, Barter, Sneak, Sprint)",
+  "btnGmstSearch": "GMST suchen",
+  "gmstVal": "Neuer Wert",
+  "btnGmstApply": "GMST-Wert setzen",
+  "btnGmstRestore": "Original wiederherstellen",
+  "avTitle": "ActorValue- & 18-Fertigkeiten-Editor",
+  "avSelect": "Attribut / Fertigkeit",
+  "avVal": "Wert",
+  "btnAvSet": "Wert setzen",
+  "conTitle": "Erfolgssichere freie Konsole",
+  "conInput": "Befehl(e) (durch Semikolon getrennt)",
+  "conSelected": "Auf ausgewähltem Ziel ausführen",
+  "btnRunCmd": "Befehl ausführen",
+  "btnRollback": "Alle Sitzungsänderungen sauber zurücksetzen",
+  "statusWaiting": "Bereit sobald das Spiel verbunden ist.",
+  "msgDone": "Angewendet: {name}.",
+  "msgGmstFound": "{matched} von {total} GMSTs gefunden.",
+  "errLoadSave": "{action} fehlgeschlagen.",
+  "errGeneric": "{action} fehlgeschlagen: {msg}"
+}

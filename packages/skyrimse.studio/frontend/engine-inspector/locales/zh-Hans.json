@@ -1,0 +1,22 @@
+{
+  "gmstTitle": "实时 GMST 引擎参数检索与编辑（3,619项）",
+  "gmstSearch": "关键词（Jump / Barter / Sneak / Sprint / Arrow / Armor）",
+  "btnGmstSearch": "检索 GMST",
+  "gmstVal": "新数值",
+  "btnGmstApply": "写入 GMST 数值",
+  "btnGmstRestore": "恢复原始值",
+  "avTitle": "实时角色属性与 18 项单项技能编辑器",
+  "avSelect": "属性或技能",
+  "avVal": "目标值",
+  "btnAvSet": "应用数值",
+  "conTitle": "不锁成就自由控制台命令执行器",
+  "conInput": "控制台命令（支持分号分隔多条）",
+  "conSelected": "作用于当前选中的目标对象",
+  "btnRunCmd": "执行命令",
+  "btnRollback": "一键干净回滚本次会话全部 GMST / 全局变量 / 附魔改动",
+  "statusWaiting": "连接游戏后即可使用。",
+  "msgDone": "已执行：{name}。",
+  "msgGmstFound": "匹配 {matched} / 共 {total} 项 GMST。",
+  "errLoadSave": "{action}失败：请先读取游戏存档。",
+  "errGeneric": "{action}失败：{msg}"
+}

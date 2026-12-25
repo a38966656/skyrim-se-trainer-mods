@@ -1,0 +1,196 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Engine Inspector &amp; Console</title>
+<style>
+  .row-item { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: start; cursor: pointer; }
+  textarea.hm-input { min-height: 70px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+</style>
+</head><body class="hm-surface">
+<main class="hm-stack">
+  <section class="hm-card hm-stack-sm">
+    <strong id="t-gmst-title">Live GMST Search &amp; Editor</strong>
+    <div class="hm-field-grid">
+      <label class="hm-field"><span id="t-gmst-search">Keyword</span>
+        <input id="gmst-q" class="hm-input" type="search" autocomplete="off" placeholder="Jump">
+      </label>
+      <label class="hm-field"><span id="t-gmst-val">New Value</span>
+        <input id="gmst-val" class="hm-input" type="number" step="any" value="0">
+      </label>
+    </div>
+    <div class="hm-cluster">
+      <button id="btn-gmst-search" class="hm-button hm-button-secondary hm-button-sm" type="button" disabled>Search GMST</button>
+      <button id="btn-gmst-apply" class="hm-button hm-button-primary hm-button-sm" type="button" disabled>Set GMST</button>
+      <button id="btn-gmst-restore" class="hm-button hm-button-ghost hm-button-sm" type="button" disabled>Restore Original</button>
+    </div>
+    <div id="gmst-meta" class="hm-meta"></div>
+    <div id="gmst-list" class="hm-list" role="listbox"></div>
+  </section>
+
+  <section class="hm-card hm-stack-sm">
+    <strong id="t-av-title">Live ActorValue &amp; Skill Editor</strong>
+    <div class="hm-field-grid">
+      <label class="hm-field"><span id="t-av-sel">Attribute / Skill</span>
+        <select id="av-sel" class="hm-select"></select>
+      </label>
+      <label class="hm-field"><span id="t-av-val">Value</span>
+        <input id="av-val" class="hm-input" type="number" step="any" value="100">
+      </label>
+    </div>
+    <div class="hm-cluster">
+      <button id="btn-av-set" class="hm-button hm-button-primary hm-button-sm" type="button" disabled>Set Value</button>
+    </div>
+  </section>
+
+  <section class="hm-card hm-stack-sm">
+    <strong id="t-con-title">Achievement-Safe Console Runner</strong>
+    <label class="hm-field"><span id="t-con-input">Command(s)</span>
+      <textarea id="con-cmd" class="hm-input" autocomplete="off" spellcheck="false" placeholder="player.additem 0000000F 10000"></textarea>
+    </label>
+    <label class="hm-check"><input id="con-sel" type="checkbox"><span id="t-con-sel">Run on Selected Target</span></label>
+    <div class="hm-cluster">
+      <button id="btn-run-cmd" class="hm-button hm-button-primary hm-button-sm" type="button" disabled>Run Command</button>
+      <button id="btn-rollback" class="hm-button hm-button-ghost hm-button-sm" type="button" disabled>Rollback All</button>
+    </div>
+  </section>
+
+  <div id="status" class="hm-description" role="status" aria-live="polite"></div>
+</main>
+<script type="module">
+import { connectLocalized, el, node, fmt, failureText, rowLabel } from "./common.js";
+import { ACTOR_VALUES } from "./inspector-data.js";
+
+let gmstRows = [], selGmst = null, busy = false, customStatus = "";
+const conn = connectLocalized(() => render(), () => { rebuildAv(); render(); });
+function t(k, fb) { return (conn.text && conn.text[k]) || fb || k; }
+function lbl(i) { return rowLabel(i, conn.locale); }
+
+function rebuildAv() {
+  const cur = el("av-sel").value || ACTOR_VALUES[0].av;
+  el("av-sel").replaceChildren();
+  for (const a of ACTOR_VALUES) {
+    const o = node("option", "", lbl(a));
+    o.value = a.av;
+    el("av-sel").append(o);
+  }
+  el("av-sel").value = cur;
+}
+
+function render() {
+  el("t-gmst-title").textContent = t("gmstTitle", "Live GMST Editor");
+  el("t-gmst-search").textContent = t("gmstSearch", "Keyword");
+  el("t-gmst-val").textContent = t("gmstVal", "New Value");
+  el("btn-gmst-search").textContent = t("btnGmstSearch", "Search GMST");
+  el("btn-gmst-apply").textContent = t("btnGmstApply", "Set GMST");
+  el("btn-gmst-restore").textContent = t("btnGmstRestore", "Restore Original");
+  el("t-av-title").textContent = t("avTitle", "Live ActorValue & Skill Editor");
+  el("t-av-sel").textContent = t("avSelect", "Attribute / Skill");
+  el("t-av-val").textContent = t("avVal", "Value");
+  el("btn-av-set").textContent = t("btnAvSet", "Set Value");
+  el("t-con-title").textContent = t("conTitle", "Console Runner");
+  el("t-con-input").textContent = t("conInput", "Command(s)");
+  el("t-con-sel").textContent = t("conSelected", "Run on Selected Target");
+  el("btn-run-cmd").textContent = t("btnRunCmd", "Run Command");
+  el("btn-rollback").textContent = t("btnRollback", "Rollback All");
+  if (!customStatus) el("status").textContent = t("statusWaiting", "Ready.");
+
+  const ready = conn.state === "active" && !busy;
+  el("btn-gmst-search").disabled = !ready;
+  el("btn-gmst-apply").disabled = !ready || !selGmst;
+  el("btn-gmst-restore").disabled = !ready || !selGmst;
+  el("btn-av-set").disabled = !ready;
+  el("btn-run-cmd").disabled = !ready || !el("con-cmd").value.trim();
+  el("btn-rollback").disabled = !ready;
+
+  el("gmst-list").replaceChildren(...gmstRows.map(g => {
+    const row = node("button", "hm-button hm-button-ghost row-item" + (selGmst && selGmst.name === g.name ? " hm-selected" : ""));
+    row.type = "button";
+    row.setAttribute("role", "option");
+    row.setAttribute("aria-selected", String(!!selGmst && selGmst.name === g.name));
+    const vText = g.kind === "int" ? String(g.value) : Number(g.value).toFixed(3);
+    row.append(node("span", "", g.name), node("span", "hm-meta", `${vText} (${g.kind})`));
+    row.addEventListener("click", () => { selGmst = g; el("gmst-val").value = vText; render(); });
+    return row;
+  }));
+}
+
+el("av-sel").addEventListener("change", () => {
+  const rec = ACTOR_VALUES.find(a => a.av === el("av-sel").value);
+  if (rec) el("av-val").value = String(rec.def);
+});
+el("con-cmd").addEventListener("input", render);
+
+async function searchGmst() {
+  if (busy) return;
+  busy = true; render();
+  try {
+    const res = await conn.sdk.queries.execute("gmst.search", { query: el("gmst-q").value.trim(), limit: 60 });
+    gmstRows = (res && res.rows) || [];
+    selGmst = null;
+    el("gmst-meta").textContent = fmt(t("msgGmstFound"), { matched: (res && res.matched) || 0, total: (res && res.total) || 0 });
+  } catch (e) { customStatus = failureText(conn.text, t("btnGmstSearch"), e); el("status").textContent = customStatus; }
+  finally { busy = false; render(); }
+}
+
+el("btn-gmst-search").addEventListener("click", searchGmst);
+
+el("btn-gmst-apply").addEventListener("click", async () => {
+  if (!selGmst || busy) return;
+  busy = true; render();
+  try {
+    const val = Number(el("gmst-val").value);
+    await conn.sdk.commands.execute("gmst.set", { name: selGmst.name, kind: selGmst.kind, value: val });
+    customStatus = fmt(t("msgDone"), { name: `${selGmst.name} = ${val}` });
+    el("status").textContent = customStatus;
+    const res = await conn.sdk.queries.execute("gmst.search", { query: el("gmst-q").value.trim(), limit: 60 });
+    gmstRows = (res && res.rows) || [];
+  } catch (e) { customStatus = failureText(conn.text, t("btnGmstApply"), e); el("status").textContent = customStatus; }
+  finally { busy = false; render(); }
+});
+
+el("btn-gmst-restore").addEventListener("click", async () => {
+  if (!selGmst || busy) return;
+  busy = true; render();
+  try {
+    await conn.sdk.commands.execute("gmst.set", { name: selGmst.name, restore: true });
+    customStatus = fmt(t("msgDone"), { name: `${selGmst.name}` });
+    el("status").textContent = customStatus;
+  } catch (e) { customStatus = failureText(conn.text, t("btnGmstRestore"), e); el("status").textContent = customStatus; }
+  finally { busy = false; render(); }
+});
+
+el("btn-av-set").addEventListener("click", async () => {
+  if (busy) return;
+  busy = true; render();
+  try {
+    const av = el("av-sel").value;
+    const value = Number(el("av-val").value);
+    await conn.sdk.commands.execute("av.set", { av, value });
+    customStatus = fmt(t("msgDone"), { name: `${av} = ${value}` });
+    el("status").textContent = customStatus;
+  } catch (e) { customStatus = failureText(conn.text, t("btnAvSet"), e); el("status").textContent = customStatus; }
+  finally { busy = false; render(); }
+});
+
+el("btn-run-cmd").addEventListener("click", async () => {
+  const command = el("con-cmd").value.trim();
+  if (!command || busy) return;
+  busy = true; render();
+  try {
+    await conn.sdk.commands.execute("cmd.exec", { command, selected: el("con-sel").checked });
+    customStatus = fmt(t("msgDone"), { name: command });
+    el("status").textContent = customStatus;
+  } catch (e) { customStatus = failureText(conn.text, t("btnRunCmd"), e); el("status").textContent = customStatus; }
+  finally { busy = false; render(); }
+});
+
+el("btn-rollback").addEventListener("click", async () => {
+  if (busy) return;
+  busy = true; render();
+  try {
+    await conn.sdk.commands.execute("session.rollback", {});
+    customStatus = fmt(t("msgDone"), { name: t("btnRollback") });
+    el("status").textContent = customStatus;
+  } catch (e) { customStatus = failureText(conn.text, t("btnRollback"), e); el("status").textContent = customStatus; }
+  finally { busy = false; render(); }
+});
+</script>
+</body></html>

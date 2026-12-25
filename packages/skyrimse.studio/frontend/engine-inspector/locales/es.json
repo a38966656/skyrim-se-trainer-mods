@@ -1,0 +1,22 @@
+{
+  "gmstTitle": "Buscador y Editor GMST en Vivo (3.619 Ajustes)",
+  "gmstSearch": "Palabra clave (Jump, Barter, Sneak, Sprint)",
+  "btnGmstSearch": "Buscar GMST",
+  "gmstVal": "Nuevo Valor",
+  "btnGmstApply": "Establecer GMST",
+  "btnGmstRestore": "Restaurar Original",
+  "avTitle": "Editor de ActorValue y 18 Habilidades",
+  "avSelect": "Atributo / Habilidad",
+  "avVal": "Valor",
+  "btnAvSet": "Aplicar Valor",
+  "conTitle": "Consola Libre sin Bloqueo de Logros",
+  "conInput": "Comando(s) (separados por punto y coma)",
+  "conSelected": "Ejecutar en Objetivo Seleccionado",
+  "btnRunCmd": "Ejecutar Comando",
+  "btnRollback": "Revertir Todos los Cambios de Sesión",
+  "statusWaiting": "Listo cuando el juego esté conectado.",
+  "msgDone": "Aplicado: {name}.",
+  "msgGmstFound": "{matched} de {total} GMSTs encontrados.",
+  "errLoadSave": "Error en {action}.",
+  "errGeneric": "Error en {action}: {msg}"
+}

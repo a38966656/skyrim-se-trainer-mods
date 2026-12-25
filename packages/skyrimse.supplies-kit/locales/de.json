@@ -1,0 +1,15 @@
+{
+  "locale": "de",
+  "replacements": {
+    "Inventory and Crafting": "Inventar und Handwerk",
+    "Manage carried items, gold, weight and crafting.": "Verwalte Gegenstände, Gold, Gewicht und Handwerk.",
+    "Keep Consumable Items": "Verbrauchbare Gegenstände behalten",
+    "Set Gold Amount": "Goldbetrag einstellen",
+    "Open inventory first. Close and reopen it after setting the amount.": "Öffnen Sie zuerst das Inventar. Schließen und öffnen Sie es erneut, nachdem Sie den Betrag festgelegt haben.",
+    "Set": "Einstellen",
+    "Weightless Inventory": "Gewichtsloses Inventar",
+    "Open inventory to clear any overburdened state.": "Öffnen Sie das Inventar, um einen überladenen Zustand zu beheben.",
+    "Craft Without Materials": "Ohne Materialien herstellen",
+    "Turn off after crafting. While active, buying houses or horses may fail.": "Nach dem Herstellen ausschalten. Während aktiv können die Käufe von Häusern oder Pferden fehlschlagen."
+  }
+}

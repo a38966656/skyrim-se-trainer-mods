@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "id": "unlimited-items",
+      "kind": "integration",
+      "runtime": "lua",
+      "timeoutMs": 30000,
+      "fixture": {
+        "modules": [
+          {
+            "name": "SkyrimSE.exe",
+            "size": 65536
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "setup"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.supplies-kit/unlimited-items",
+          "enabled": true
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "check_unlimited_items"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.supplies-kit/unlimited-items",
+          "enabled": false
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.supplies-kit/unlimited-items",
+          "enabled": true
+        },
+        {
+          "kind": "cleanup"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "restored"
+        }
+      ]
+    },
+    {
+      "id": "set-gold",
+      "kind": "integration",
+      "runtime": "lua",
+      "timeoutMs": 30000,
+      "fixture": {
+        "modules": [
+          {
+            "name": "SkyrimSE.exe",
+            "size": 65536
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "setup"
+        },
+        {
+          "kind": "action",
+          "widgetId": "skyrimse.supplies-kit/set-gold",
+          "value": 5500,
+          "expectError": {
+            "messageContains": "Open the inventory"
+          }
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "seedGold"
+        },
+        {
+          "kind": "action",
+          "widgetId": "skyrimse.supplies-kit/set-gold",
+          "value": 5500
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "gold"
+        },
+        {
+          "kind": "cleanup"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "restored"
+        }
+      ]
+    },
+    {
+      "id": "unlimited-weight",
+      "kind": "integration",
+      "runtime": "lua",
+      "timeoutMs": 30000,
+      "fixture": {
+        "modules": [
+          {
+            "name": "SkyrimSE.exe",
+            "size": 65536
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "setup"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.supplies-kit/unlimited-weight",
+          "enabled": true
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "check_unlimited_weight"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.supplies-kit/unlimited-weight",
+          "enabled": false
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.supplies-kit/unlimited-weight",
+          "enabled": true
+        },
+        {
+          "kind": "cleanup"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "restored"
+        }
+      ]
+    },
+    {
+      "id": "easy-crafting",
+      "kind": "integration",
+      "runtime": "lua",
+      "timeoutMs": 30000,
+      "fixture": {
+        "modules": [
+          {
+            "name": "SkyrimSE.exe",
+            "size": 65536
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "setup"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.supplies-kit/easy-crafting",
+          "enabled": true
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "check_easy_crafting"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.supplies-kit/easy-crafting",
+          "enabled": false
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.supplies-kit/easy-crafting",
+          "enabled": true
+        },
+        {
+          "kind": "cleanup"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "restored"
+        }
+      ]
+    },
+    {
+      "id": "not-ready",
+      "kind": "integration",
+      "runtime": "lua",
+      "fixture": {
+        "modules": [
+          {
+            "name": "unrelated.exe",
+            "size": 65536
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.supplies-kit/unlimited-items",
+          "enabled": true,
+          "expectError": {
+            "messageContains": "Load the game"
+          }
+        },
+        {
+          "kind": "cleanup"
+        }
+      ]
+    }
+  ]
+}

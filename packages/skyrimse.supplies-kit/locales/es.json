@@ -1,0 +1,15 @@
+{
+  "locale": "es",
+  "replacements": {
+    "Inventory and Crafting": "Inventario y Elaboración",
+    "Manage carried items, gold, weight and crafting.": "Gestiona artículos llevados, oro, peso y elaboración.",
+    "Keep Consumable Items": "Mantener Artículos Consumibles",
+    "Set Gold Amount": "Establecer Cantidad de Oro",
+    "Open inventory first. Close and reopen it after setting the amount.": "Abre el inventario primero. Ciérralo y reabrelo después de establecer la cantidad.",
+    "Set": "Establecer",
+    "Weightless Inventory": "Inventario Sin Peso",
+    "Open inventory to clear any overburdened state.": "Abre el inventario para limpiar cualquier estado sobrecargado.",
+    "Craft Without Materials": "Elaborar Sin Materiales",
+    "Turn off after crafting. While active, buying houses or horses may fail.": "Apágalo después de elaborar. Mientras esté activo, la compra de casas o caballos puede fallar."
+  }
+}

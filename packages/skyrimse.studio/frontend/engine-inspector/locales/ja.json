@@ -1,0 +1,22 @@
+{
+  "gmstTitle": "リアルタイムGMST検索・編集（3,619件）",
+  "gmstSearch": "キーワード（Jump / Barter / Sneak / Sprint）",
+  "btnGmstSearch": "GMST検索",
+  "gmstVal": "新しい値",
+  "btnGmstApply": "GMST値を設定",
+  "btnGmstRestore": "元の値に戻す",
+  "avTitle": "ActorValue＆18スキル個別エディタ",
+  "avSelect": "ステータス / スキル",
+  "avVal": "設定値",
+  "btnAvSet": "値を設定",
+  "conTitle": "実績保護コンソールランナー",
+  "conInput": "コマンド（セミコロン区切り可）",
+  "conSelected": "選択中のターゲットに対して実行",
+  "btnRunCmd": "コマンド実行",
+  "btnRollback": "セッション中のGMST・変数・付呪変更を一括復元",
+  "statusWaiting": "ゲーム接続後に利用可能。",
+  "msgDone": "{name} を適用しました。",
+  "msgGmstFound": "{total}件中 {matched}件が一致。",
+  "errLoadSave": "{action}に失敗しました。",
+  "errGeneric": "{action}に失敗しました：{msg}"
+}

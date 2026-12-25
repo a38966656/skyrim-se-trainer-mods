@@ -1,0 +1,243 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Perks, Shouts &amp; Spells</title>
+<style>
+  .row-item { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: start; cursor: pointer; }
+  .hidden { display: none; }
+</style>
+</head><body class="hm-surface">
+<main class="hm-stack">
+  <div class="hm-cluster">
+    <button id="tab-perks" class="hm-chip" type="button" aria-pressed="true">Perks</button>
+    <button id="tab-shouts" class="hm-chip" type="button" aria-pressed="false">Shouts</button>
+    <button id="tab-spells" class="hm-chip" type="button" aria-pressed="false">Spells</button>
+    <button id="tab-forms" class="hm-chip" type="button" aria-pressed="false">Standing Stones &amp; Forms</button>
+  </div>
+
+  <section id="pane-list" class="hm-stack">
+    <div class="hm-field-grid">
+      <label class="hm-field"><span id="t-search">Search</span>
+        <input id="search" class="hm-input" type="search" autocomplete="off">
+      </label>
+      <label id="wrap-group" class="hm-field"><span id="t-group">Tree / School</span>
+        <select id="group" class="hm-select"></select>
+      </label>
+    </div>
+    <div class="hm-cluster">
+      <button id="btn-primary" class="hm-button hm-button-primary" type="button" disabled>Unlock</button>
+      <button id="btn-bulk" class="hm-button hm-button-secondary hm-button-sm" type="button" disabled>Unlock All</button>
+    </div>
+    <div id="count" class="hm-meta" aria-live="polite"></div>
+    <div id="results" class="hm-list" role="listbox"></div>
+    <section id="card-respec" class="hm-card hm-stack-sm">
+      <strong id="t-respec-title">Full Character Perk Respec</strong>
+      <div class="hm-field-grid">
+        <label class="hm-field"><span id="t-refund">Refund Perk Points</span>
+          <input id="refund" class="hm-input" type="number" min="0" max="255" step="1" value="50">
+        </label>
+      </div>
+      <div class="hm-cluster">
+        <button id="btn-respec" class="hm-button hm-button-secondary hm-button-sm" type="button" disabled>Respec</button>
+      </div>
+    </section>
+  </section>
+
+  <section id="pane-forms" class="hm-stack hidden">
+    <section class="hm-card hm-stack-sm">
+      <label class="hm-field"><span id="t-stone">Switch Standing Stone</span>
+        <select id="stone-select" class="hm-select"></select>
+      </label>
+      <div class="hm-cluster">
+        <button id="btn-stone" class="hm-button hm-button-primary hm-button-sm" type="button" disabled>Activate Standing Stone</button>
+      </div>
+    </section>
+    <section class="hm-card hm-stack-sm">
+      <strong id="t-trans-title">Transformations</strong>
+      <div class="hm-cluster">
+        <button id="btn-vamp" class="hm-button hm-button-secondary hm-button-sm" type="button" disabled>Grant Vampire Lord</button>
+        <button id="btn-wolf" class="hm-button hm-button-secondary hm-button-sm" type="button" disabled>Grant Beast Form</button>
+        <button id="btn-cure" class="hm-button hm-button-ghost hm-button-sm" type="button" disabled>Cure Vampirism &amp; Lycanthropy</button>
+      </div>
+    </section>
+  </section>
+
+  <div id="status" class="hm-description" role="status" aria-live="polite"></div>
+</main>
+<script type="module">
+import { connectLocalized, el, node, fmt, failureText, matches, rowLabel, catLabel, MAX_ROWS } from "./common.js";
+import { PERKS, SHOUTS, SPELLS, STONES } from "./magic-data.js";
+
+const PERK_CATS = ["cat_alchemy","cat_alteration","cat_archery","cat_block","cat_conjuration","cat_destruction","cat_enchanting","cat_heavy_armor","cat_illusion","cat_light_armor","cat_lockpicking","cat_one_handed","cat_pickpocket","cat_restoration","cat_smithing","cat_sneak","cat_speech","cat_two_handed","cat_vampire_lord","cat_werewolf"];
+const SPELL_CATS = ["cat_alteration","cat_conjuration","cat_destruction","cat_illusion","cat_restoration"];
+
+let tab = "perks", selected = null, busy = false, customStatus = "";
+const conn = connectLocalized(() => render(), () => { rebuildSelects(); render(); });
+function t(k, fb) { return (conn.text && conn.text[k]) || fb || k; }
+function lbl(i) { return rowLabel(i, conn.locale); }
+
+function rebuildSelects() {
+  const cats = tab === "perks" ? PERK_CATS : (tab === "spells" ? SPELL_CATS : []);
+  const curG = el("group").value || "all";
+  el("group").replaceChildren();
+  for (const g of ["all", ...cats]) {
+    const o = node("option", "", g === "all" ? t("all", "All") : catLabel(conn.text, g));
+    o.value = g;
+    el("group").append(o);
+  }
+  el("group").value = ["all", ...cats].includes(curG) ? curG : "all";
+
+  const curS = el("stone-select").value || STONES[0].fid;
+  el("stone-select").replaceChildren();
+  for (const s of STONES) {
+    const o = node("option", "", lbl(s));
+    o.value = s.fid;
+    el("stone-select").append(o);
+  }
+  el("stone-select").value = curS;
+}
+
+function currentList() {
+  if (tab === "perks") return PERKS;
+  if (tab === "shouts") return SHOUTS;
+  if (tab === "spells") return SPELLS;
+  return [];
+}
+
+function render() {
+  el("tab-perks").textContent = t("tabPerks", "Perks");
+  el("tab-shouts").textContent = t("tabShouts", "Shouts");
+  el("tab-spells").textContent = t("tabSpells", "Spells");
+  el("tab-forms").textContent = t("tabForms", "Standing Stones & Forms");
+  for (const k of ["perks","shouts","spells","forms"]) el("tab-" + k).setAttribute("aria-pressed", String(tab === k));
+  el("pane-list").classList.toggle("hidden", tab === "forms");
+  el("pane-forms").classList.toggle("hidden", tab !== "forms");
+  el("wrap-group").classList.toggle("hidden", tab === "shouts");
+  el("card-respec").classList.toggle("hidden", tab !== "perks");
+
+  el("t-search").textContent = t("search", "Search");
+  el("t-group").textContent = t("group", "Tree / School");
+  el("t-respec-title").textContent = t("respecTitle", "Full Character Perk Respec");
+  el("t-refund").textContent = t("respecRefund", "Refund Perk Points");
+  el("btn-respec").textContent = t("btnRespec", "Respec Perks");
+  el("t-stone").textContent = t("stoneLabel", "Switch Standing Stone");
+  el("btn-stone").textContent = t("btnStone", "Activate Standing Stone");
+  el("t-trans-title").textContent = t("transTitle", "Transformations");
+  el("btn-vamp").textContent = t("btnVamp", "Grant Vampire Lord");
+  el("btn-wolf").textContent = t("btnWolf", "Grant Beast Form");
+  el("btn-cure").textContent = t("btnCure", "Cure Vampirism & Lycanthropy");
+  if (!customStatus) el("status").textContent = t("statusWaiting", "Ready when game is attached.");
+
+  const ready = conn.state === "active" && !busy;
+
+  if (tab !== "forms") {
+    el("btn-primary").textContent = tab === "perks" ? t("btnUnlockPerk", "Unlock Perk")
+      : (tab === "shouts" ? t("btnLearnShout", "Learn Shout") : t("btnLearnSpell", "Learn Spell"));
+    el("btn-bulk").textContent = tab === "perks" ? t("btnUnlockTree", "Unlock Tree")
+      : (tab === "shouts" ? t("btnAllShouts", "Unlock All Shouts") : t("btnLearnSchool", "Learn School"));
+
+    const q = el("search").value.trim().toLowerCase();
+    const g = el("group").value || "all";
+    const src = currentList();
+    const shown = src.filter(i => (tab === "shouts" || g === "all" || i.g === g) && matches(i, q, conn.locale, conn.text));
+    el("count").textContent = shown.length > MAX_ROWS
+      ? fmt(t("countMore", "Showing {max} of {total}."), { max: MAX_ROWS, total: shown.length })
+      : fmt(t("count", "{total} entries"), { total: shown.length });
+    el("results").replaceChildren(...shown.slice(0, MAX_ROWS).map(item => {
+      const row = node("button", "hm-button hm-button-ghost row-item" + (selected && selected.id === item.id ? " hm-selected" : ""));
+      row.type = "button";
+      row.setAttribute("role", "option");
+      row.setAttribute("aria-selected", String(!!selected && selected.id === item.id));
+      row.append(node("span", "", lbl(item)), node("span", "hm-meta", catLabel(conn.text, item.g)));
+      row.addEventListener("click", () => { selected = item; customStatus = lbl(item); el("status").textContent = customStatus; render(); });
+      return row;
+    }));
+    el("btn-primary").disabled = !ready || !selected;
+    el("btn-bulk").disabled = !ready || (tab !== "shouts" && g === "all");
+    const rf = Number(el("refund").value);
+    el("btn-respec").disabled = !ready || !Number.isInteger(rf) || rf < 0 || rf > 255;
+  } else {
+    for (const id of ["btn-stone","btn-vamp","btn-wolf","btn-cure"]) el(id).disabled = !ready;
+  }
+}
+
+for (const k of ["perks","shouts","spells","forms"]) {
+  el("tab-" + k).addEventListener("click", () => { tab = k; selected = null; rebuildSelects(); render(); });
+}
+el("search").addEventListener("input", render);
+el("refund").addEventListener("input", render);
+el("group").addEventListener("change", () => { selected = null; render(); });
+
+el("btn-primary").addEventListener("click", async () => {
+  if (!selected || busy) return;
+  busy = true; render();
+  try {
+    if (tab === "perks") await conn.sdk.commands.execute("perks.add", { formIds: selected.fids });
+    else if (tab === "shouts") await conn.sdk.commands.execute("cmd.exec", { command: selected.cmd });
+    else await conn.sdk.commands.execute("spells.learn", { formIds: [selected.fid] });
+    customStatus = fmt(t("msgDone", "Applied: {name}."), { name: lbl(selected) });
+    el("status").textContent = customStatus;
+  } catch (e) { customStatus = failureText(conn.text, el("btn-primary").textContent, e); el("status").textContent = customStatus; }
+  finally { busy = false; render(); }
+});
+
+el("btn-bulk").addEventListener("click", async () => {
+  if (busy) return;
+  busy = true; render();
+  try {
+    const g = el("group").value;
+    if (tab === "shouts") {
+      await conn.sdk.commands.execute("shouts.all", {});
+    } else if (tab === "perks") {
+      const fids = PERKS.filter(p => p.g === g).flatMap(p => p.fids);
+      for (let i = 0; i < fids.length; i += 30) {
+        await conn.sdk.commands.execute("perks.add", { formIds: fids.slice(i, i + 30) });
+      }
+    } else {
+      const fids = SPELLS.filter(s => s.g === g).map(s => s.fid);
+      for (let i = 0; i < fids.length; i += 30) {
+        await conn.sdk.commands.execute("spells.learn", { formIds: fids.slice(i, i + 30) });
+      }
+    }
+    customStatus = fmt(t("msgDone", "Applied."), { name: tab === "shouts" ? t("btnAllShouts") : catLabel(conn.text, g) });
+    el("status").textContent = customStatus;
+  } catch (e) { customStatus = failureText(conn.text, el("btn-bulk").textContent, e); el("status").textContent = customStatus; }
+  finally { busy = false; render(); }
+});
+
+el("btn-respec").addEventListener("click", async () => {
+  if (busy) return;
+  busy = true; render();
+  try {
+    await conn.sdk.commands.execute("perks.respec", { refund: Number(el("refund").value) });
+    customStatus = fmt(t("msgDone", "Applied."), { name: t("respecTitle") });
+    el("status").textContent = customStatus;
+  } catch (e) { customStatus = failureText(conn.text, t("btnRespec"), e); el("status").textContent = customStatus; }
+  finally { busy = false; render(); }
+});
+
+el("btn-stone").addEventListener("click", async () => {
+  if (busy) return;
+  busy = true; render();
+  try {
+    await conn.sdk.commands.execute("cmd.exec", { command: "player.addspell " + el("stone-select").value });
+    customStatus = fmt(t("msgDone", "Applied."), { name: el("stone-select").selectedOptions[0]?.textContent || "" });
+    el("status").textContent = customStatus;
+  } catch (e) { customStatus = failureText(conn.text, t("btnStone"), e); el("status").textContent = customStatus; }
+  finally { busy = false; render(); }
+});
+
+async function runSimple(cmd, labelKey) {
+  if (busy) return;
+  busy = true; render();
+  try {
+    await conn.sdk.commands.execute("cmd.exec", { command: cmd });
+    customStatus = fmt(t("msgDone", "Applied."), { name: t(labelKey) });
+    el("status").textContent = customStatus;
+  } catch (e) { customStatus = failureText(conn.text, t(labelKey), e); el("status").textContent = customStatus; }
+  finally { busy = false; render(); }
+}
+
+el("btn-vamp").addEventListener("click", () => runSimple("player.addspell 0200283B", "btnVamp"));
+el("btn-wolf").addEventListener("click", () => runSimple("player.addspell 00092C48", "btnWolf"));
+el("btn-cure").addEventListener("click", () => runSimple("player.removespell 000B8780; player.removespell 00092C48; setstage 000EAFD5 10", "btnCure"));
+</script>
+</body></html>

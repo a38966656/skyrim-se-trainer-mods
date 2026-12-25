@@ -1,0 +1,2763 @@
+{
+  "id": "skyrimse.studio",
+  "version": "1.0.0",
+  "displayName": "Engine Studio & World Tools",
+  "description": "Native engine patches, combat multipliers, skill XP, Survival Mode decoupling, quest rescue, live form & plugin spawner, perks, shouts, spells, teleports, GMST/ActorValue editor and achievement-safe console.",
+  "accessPolicy": "free",
+  "visibility": "public",
+  "discovery": "listed",
+  "required": false,
+  "runtime": {
+    "files": [
+      {
+        "path": "lua/helpers/hook.lua",
+        "runtime": "lua"
+      },
+      {
+        "path": "lua/bridge.lua",
+        "runtime": "lua"
+      },
+      {
+        "path": "lua/native_patches.lua",
+        "runtime": "lua"
+      },
+      {
+        "path": "lua/main.lua",
+        "runtime": "lua"
+      }
+    ],
+    "runnables": [
+      {
+        "id": "enable",
+        "kind": "enable",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "enable"
+      },
+      {
+        "id": "disable",
+        "kind": "disable",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "disable"
+      },
+      {
+        "id": "achievement-enabler-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "achievement_enabler_on"
+      },
+      {
+        "id": "achievement-enabler-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "achievement_enabler_off"
+      },
+      {
+        "id": "unlimited-enchantments-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "unlimited_enchantments_on"
+      },
+      {
+        "id": "unlimited-enchantments-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "unlimited_enchantments_off"
+      },
+      {
+        "id": "learn-all-enchantments-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "learn_all_enchantments_on"
+      },
+      {
+        "id": "learn-all-enchantments-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "learn_all_enchantments_off"
+      },
+      {
+        "id": "unbreakable-lockpicks-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "unbreakable_lockpicks_on"
+      },
+      {
+        "id": "unbreakable-lockpicks-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "unbreakable_lockpicks_off"
+      },
+      {
+        "id": "infinite-arrows-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "infinite_arrows_on"
+      },
+      {
+        "id": "infinite-arrows-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "infinite_arrows_off"
+      },
+      {
+        "id": "infinite-weapon-charge-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "infinite_weapon_charge_on"
+      },
+      {
+        "id": "infinite-weapon-charge-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "infinite_weapon_charge_off"
+      },
+      {
+        "id": "player-damage-mult",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "set_player_damage_mult",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 100.0
+            }
+          }
+        }
+      },
+      {
+        "id": "enemy-damage-mult",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "set_enemy_damage_mult",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 10.0
+            }
+          }
+        }
+      },
+      {
+        "id": "skill-xp-mult",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "set_skill_xp_mult",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 1.0,
+              "maximum": 100.0
+            }
+          }
+        }
+      },
+      {
+        "id": "native-god-mode-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "native_god_mode_on"
+      },
+      {
+        "id": "native-god-mode-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "native_god_mode_off"
+      },
+      {
+        "id": "native-immortal-mode-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "native_immortal_mode_on"
+      },
+      {
+        "id": "native-immortal-mode-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "native_immortal_mode_off"
+      },
+      {
+        "id": "undetectable-ai-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "undetectable_ai_on"
+      },
+      {
+        "id": "undetectable-ai-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "undetectable_ai_off"
+      },
+      {
+        "id": "background-active-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "background_active_on"
+      },
+      {
+        "id": "background-active-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "background_active_off"
+      },
+      {
+        "id": "full-restore",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "full_restore"
+      },
+      {
+        "id": "noclip-tcl-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "noclip_on"
+      },
+      {
+        "id": "noclip-tcl-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "noclip_off"
+      },
+      {
+        "id": "freeze-combat-ai-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "freeze_combat_ai_on"
+      },
+      {
+        "id": "freeze-combat-ai-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "freeze_combat_ai_off"
+      },
+      {
+        "id": "freeze-all-ai-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "freeze_all_ai_on"
+      },
+      {
+        "id": "freeze-all-ai-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "freeze_all_ai_off"
+      },
+      {
+        "id": "stop-combat-alarms",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "stop_combat_alarms"
+      },
+      {
+        "id": "kill-nearby-hostiles",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "kill_nearby_hostiles"
+      },
+      {
+        "id": "zero-sprint-stamina-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "zero_sprint_stamina_on"
+      },
+      {
+        "id": "zero-sprint-stamina-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "zero_sprint_stamina_off"
+      },
+      {
+        "id": "turbo-sprint-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "turbo_sprint_on"
+      },
+      {
+        "id": "turbo-sprint-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "turbo_sprint_off"
+      },
+      {
+        "id": "weapon-attack-speed",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "set_weapon_attack_speed",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 1.0,
+              "maximum": 5.0
+            }
+          }
+        }
+      },
+      {
+        "id": "uncap-armor-rating-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "uncap_armor_rating_on"
+      },
+      {
+        "id": "uncap-armor-rating-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "uncap_armor_rating_off"
+      },
+      {
+        "id": "shadow-stealth-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "shadow_stealth_on"
+      },
+      {
+        "id": "shadow-stealth-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "shadow_stealth_off"
+      },
+      {
+        "id": "silent-movement-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "silent_movement_on"
+      },
+      {
+        "id": "silent-movement-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "silent_movement_off"
+      },
+      {
+        "id": "sneak-attack-mult",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "set_sneak_attack_mult",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 1.0,
+              "maximum": 20.0
+            }
+          }
+        }
+      },
+      {
+        "id": "laser-arrows-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "laser_arrows_on"
+      },
+      {
+        "id": "laser-arrows-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "laser_arrows_off"
+      },
+      {
+        "id": "easy-lockpick-sweetspot-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "easy_lockpick_sweetspot_on"
+      },
+      {
+        "id": "easy-lockpick-sweetspot-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "easy_lockpick_sweetspot_off"
+      },
+      {
+        "id": "zero-witness-crime-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "zero_witness_crime_on"
+      },
+      {
+        "id": "zero-witness-crime-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "zero_witness_crime_off"
+      },
+      {
+        "id": "max-summons",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "set_max_summons",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50
+            }
+          }
+        }
+      },
+      {
+        "id": "carry-weight-per-level-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "carry_weight_per_level_on"
+      },
+      {
+        "id": "carry-weight-per-level-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "carry_weight_per_level_off"
+      },
+      {
+        "id": "fast-dungeon-respawn-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "fast_dungeon_respawn_on"
+      },
+      {
+        "id": "fast-dungeon-respawn-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "fast_dungeon_respawn_off"
+      },
+      {
+        "id": "waterbreathing-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "waterbreathing_on"
+      },
+      {
+        "id": "waterbreathing-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "waterbreathing_off"
+      },
+      {
+        "id": "waterwalking-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "waterwalking_on"
+      },
+      {
+        "id": "waterwalking-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "waterwalking_off"
+      },
+      {
+        "id": "spell-absorption-100-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "spell_absorption_on"
+      },
+      {
+        "id": "spell-absorption-100-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "spell_absorption_off"
+      },
+      {
+        "id": "crit-chance-100-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "crit_chance_on"
+      },
+      {
+        "id": "crit-chance-100-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "crit_chance_off"
+      },
+      {
+        "id": "unarmed-brawler-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "unarmed_brawler_on"
+      },
+      {
+        "id": "unarmed-brawler-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "unarmed_brawler_off"
+      },
+      {
+        "id": "all-resistances-100-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "all_resistances_on"
+      },
+      {
+        "id": "all-resistances-100-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "all_resistances_off"
+      },
+      {
+        "id": "zero-spell-cost-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "zero_spell_cost_on"
+      },
+      {
+        "id": "zero-spell-cost-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "zero_spell_cost_off"
+      },
+      {
+        "id": "add-septims",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "add_septims",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9999999
+            }
+          }
+        }
+      },
+      {
+        "id": "add-dragon-souls",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "add_dragon_souls",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            }
+          }
+        }
+      },
+      {
+        "id": "level-up-once",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "level_up_once"
+      },
+      {
+        "id": "set-player-level",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "set_player_level",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 252
+            }
+          }
+        }
+      },
+      {
+        "id": "max-all-skills",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "max_all_skills"
+      },
+      {
+        "id": "unlimited-training-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "unlimited_training_on"
+      },
+      {
+        "id": "unlimited-training-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "unlimited_training_off"
+      },
+      {
+        "id": "bonus-carry-weight",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "set_bonus_carry_weight",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 50000
+            }
+          }
+        }
+      },
+      {
+        "id": "set-player-scale",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "set_player_scale",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 0.3,
+              "maximum": 3.0
+            }
+          }
+        }
+      },
+      {
+        "id": "open-racemenu",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "open_racemenu"
+      },
+      {
+        "id": "best-vendor-prices-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "best_vendor_prices_on"
+      },
+      {
+        "id": "best-vendor-prices-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "best_vendor_prices_off"
+      },
+      {
+        "id": "super-merchant-profit-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "super_merchant_profit_on"
+      },
+      {
+        "id": "super-merchant-profit-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "super_merchant_profit_off"
+      },
+      {
+        "id": "instant-vendor-restock-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "instant_vendor_restock_on"
+      },
+      {
+        "id": "instant-vendor-restock-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "instant_vendor_restock_off"
+      },
+      {
+        "id": "pickpocket-100-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "pickpocket_100_on"
+      },
+      {
+        "id": "pickpocket-100-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "pickpocket_100_off"
+      },
+      {
+        "id": "workshop-boost",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "set_workshop_boost",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "string",
+              "enum": [
+                "off",
+                "100",
+                "250"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "survival-mode-toggle-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "survival_mode_on"
+      },
+      {
+        "id": "survival-mode-toggle-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "survival_mode_off"
+      },
+      {
+        "id": "freeze-cold-need-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "freeze_cold_on"
+      },
+      {
+        "id": "freeze-cold-need-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "freeze_cold_off"
+      },
+      {
+        "id": "freeze-hunger-need-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "freeze_hunger_on"
+      },
+      {
+        "id": "freeze-hunger-need-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "freeze_hunger_off"
+      },
+      {
+        "id": "freeze-exhaustion-need-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "freeze_exhaustion_on"
+      },
+      {
+        "id": "freeze-exhaustion-need-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "freeze_exhaustion_off"
+      },
+      {
+        "id": "disable-survival-afflictions-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "disable_survival_afflictions_on"
+      },
+      {
+        "id": "disable-survival-afflictions-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "disable_survival_afflictions_off"
+      },
+      {
+        "id": "unlock-survival-fast-travel",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "unlock_survival_fast_travel"
+      },
+      {
+        "id": "restore-vanilla-carry-weight-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "restore_vanilla_carry_on"
+      },
+      {
+        "id": "restore-vanilla-carry-weight-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "restore_vanilla_carry_off"
+      },
+      {
+        "id": "reveal-map-fast-travel",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "reveal_map_fast_travel"
+      },
+      {
+        "id": "reveal-map-unvisited",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "reveal_map_unvisited"
+      },
+      {
+        "id": "world-timescale",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "set_world_timescale",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "string",
+              "enum": [
+                "20",
+                "0",
+                "6",
+                "100"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "id": "set-time-of-day",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "set_time_of_day",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 23
+            }
+          }
+        }
+      },
+      {
+        "id": "free-camera-frozen-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "free_camera_frozen_on"
+      },
+      {
+        "id": "free-camera-frozen-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "free_camera_frozen_off"
+      },
+      {
+        "id": "free-camera-live-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "free_camera_live_on"
+      },
+      {
+        "id": "free-camera-live-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "free_camera_live_off"
+      },
+      {
+        "id": "toggle-hud-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "toggle_hud_on"
+      },
+      {
+        "id": "toggle-hud-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "toggle_hud_off"
+      },
+      {
+        "id": "set-fov",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "set_fov",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "integer",
+              "minimum": 40,
+              "maximum": 140
+            }
+          }
+        }
+      },
+      {
+        "id": "clear-all-bounties",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "clear_all_bounties"
+      },
+      {
+        "id": "target-resurrect",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "target_resurrect"
+      },
+      {
+        "id": "target-heal",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "target_heal"
+      },
+      {
+        "id": "target-kill",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "target_kill"
+      },
+      {
+        "id": "target-unlock",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "target_unlock"
+      },
+      {
+        "id": "target-inventory",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "target_inventory"
+      },
+      {
+        "id": "target-clear-stolen",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "target_clear_stolen"
+      },
+      {
+        "id": "target-make-follower",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "target_make_follower"
+      },
+      {
+        "id": "target-make-marriable",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "target_make_marriable"
+      },
+      {
+        "id": "target-carry-weight-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "target_carry_weight_on"
+      },
+      {
+        "id": "target-carry-weight-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "target_carry_weight_off"
+      },
+      {
+        "id": "target-restock-vendor",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "target_restock_vendor"
+      },
+      {
+        "id": "target-toggle-disable-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "target_disable_on"
+      },
+      {
+        "id": "target-toggle-disable-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "target_disable_off"
+      },
+      {
+        "id": "target-scale",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "target_set_scale",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 0.2,
+              "maximum": 5.0
+            }
+          }
+        }
+      },
+      {
+        "id": "summon-shadowmere",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "summon_shadowmere"
+      },
+      {
+        "id": "summon-frost",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "summon_frost"
+      },
+      {
+        "id": "learn-arvak",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "learn_arvak"
+      },
+      {
+        "id": "surface-exec",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "surface_exec",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "command"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "command": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1800
+            },
+            "selected": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      {
+        "id": "surface-spawn-items",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "surface_spawn_items",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "formIds"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "formIds": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 100,
+              "items": {
+                "type": "string",
+                "maxLength": 16
+              }
+            },
+            "quantity": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 99999
+            }
+          }
+        }
+      },
+      {
+        "id": "surface-grant-skill-books",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "surface_grant_all_skill_books"
+      },
+      {
+        "id": "surface-apply-form",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "surface_apply_form",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "fid",
+            "action"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "fid": {
+              "type": "string",
+              "maxLength": 16
+            },
+            "action": {
+              "type": "string",
+              "enum": [
+                "item",
+                "spell",
+                "perk",
+                "shout",
+                "npc",
+                "quest"
+              ]
+            },
+            "quantity": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 99999
+            },
+            "stage": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9999
+            }
+          }
+        }
+      },
+      {
+        "id": "surface-add-perks",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "surface_add_perks",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "formIds"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "formIds": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 40,
+              "items": {
+                "type": "string",
+                "maxLength": 16
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "surface-respec-perks",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "surface_respec_perks",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "refund"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "refund": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            }
+          }
+        }
+      },
+      {
+        "id": "surface-learn-spells",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "surface_learn_spells",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "formIds"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "formIds": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 40,
+              "items": {
+                "type": "string",
+                "maxLength": 16
+              }
+            }
+          }
+        }
+      },
+      {
+        "id": "surface-unlock-all-shouts",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "surface_unlock_all_shouts"
+      },
+      {
+        "id": "surface-faction-peace",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "surface_faction_peace",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "fid",
+            "peace"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "fid": {
+              "type": "string",
+              "maxLength": 16
+            },
+            "peace": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      {
+        "id": "surface-unlock-achievement",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "surface_unlock_achievement",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "id"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 75
+            }
+          }
+        }
+      },
+      {
+        "id": "surface-save-waypoint",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "surface_save_waypoint",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        }
+      },
+      {
+        "id": "surface-tp-waypoint",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "surface_tp_waypoint",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "index"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "index": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            }
+          }
+        }
+      },
+      {
+        "id": "surface-clear-waypoints",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "surface_clear_waypoints"
+      },
+      {
+        "id": "surface-set-gmst",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "surface_set_gmst",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 80
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "int",
+                "float"
+              ]
+            },
+            "value": {
+              "type": "number"
+            },
+            "restore": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      {
+        "id": "surface-set-av",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "surface_set_av",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "av",
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "av": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 48
+            },
+            "value": {
+              "type": "number"
+            }
+          }
+        }
+      },
+      {
+        "id": "surface-rollback-all",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "surface_rollback_all"
+      },
+      {
+        "id": "query-plugins",
+        "kind": "query",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "query_plugins"
+      },
+      {
+        "id": "query-forms",
+        "kind": "query",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "query_forms",
+        "parameterSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "plugin": {
+              "type": "string",
+              "maxLength": 16
+            },
+            "kind": {
+              "type": "string",
+              "maxLength": 24
+            },
+            "query": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 150
+            }
+          }
+        }
+      },
+      {
+        "id": "query-gmsts",
+        "kind": "query",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "query_gmsts",
+        "parameterSchema": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "query": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 120
+            }
+          }
+        }
+      },
+      {
+        "id": "query-survival",
+        "kind": "query",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "query_survival"
+      },
+      {
+        "id": "query-waypoints",
+        "kind": "query",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "query_waypoints"
+      }
+    ]
+  },
+  "frontend": {
+    "hosted": {
+      "schemaVersion": 1,
+      "groups": [
+        {
+          "id": "engine-patches",
+          "label": "Engine Patches & Multipliers",
+          "widgets": [
+            {
+              "id": "achievement-enabler",
+              "kind": "toggle",
+              "label": "Achievement Enabler & No Modded Flag",
+              "write": {
+                "enableAction": "achievement-enabler-on",
+                "disableAction": "achievement-enabler-off"
+              },
+              "description": "Keeps Steam achievements active and prevents saves from being marked modded."
+            },
+            {
+              "id": "unlimited-enchantments",
+              "kind": "toggle",
+              "label": "Unlimited Multi-Enchantments",
+              "write": {
+                "enableAction": "unlimited-enchantments-on",
+                "disableAction": "unlimited-enchantments-off"
+              },
+              "description": "Stack 3 or more enchantments onto a single item at the Arcane Enchanter."
+            },
+            {
+              "id": "learn-all-enchantments",
+              "kind": "toggle",
+              "label": "Learn All Enchantments",
+              "write": {
+                "enableAction": "learn-all-enchantments-on",
+                "disableAction": "learn-all-enchantments-off"
+              },
+              "description": "Marks all loaded Vanilla, DLC and mod base enchantments as known."
+            },
+            {
+              "id": "unbreakable-lockpicks",
+              "kind": "toggle",
+              "label": "Unbreakable Lockpicks",
+              "write": {
+                "enableAction": "unbreakable-lockpicks-on",
+                "disableAction": "unbreakable-lockpicks-off"
+              },
+              "description": "Prevents lockpicks from taking damage or breaking."
+            },
+            {
+              "id": "infinite-arrows",
+              "kind": "toggle",
+              "label": "Infinite Arrows & Bolts",
+              "write": {
+                "enableAction": "infinite-arrows-on",
+                "disableAction": "infinite-arrows-off"
+              },
+              "description": "Player ammo count never decreases when firing bows or crossbows."
+            },
+            {
+              "id": "infinite-weapon-charge",
+              "kind": "toggle",
+              "label": "Infinite Weapon Charge",
+              "write": {
+                "enableAction": "infinite-weapon-charge-on",
+                "disableAction": "infinite-weapon-charge-off"
+              },
+              "description": "Prevents enchanted weapons in both hands from losing charge."
+            },
+            {
+              "id": "player-damage-mult",
+              "kind": "number",
+              "label": "Player Damage Multiplier",
+              "valueType": "number",
+              "constraints": {
+                "minimum": 0.1,
+                "maximum": 100.0,
+                "step": 0.5
+              },
+              "presentation": {
+                "submitMode": "explicit",
+                "buttonLabel": "Apply",
+                "defaultValue": 2.0
+              },
+              "write": {
+                "action": "player-damage-mult",
+                "valueParameter": "value"
+              },
+              "description": "Scales outgoing damage against enemies. Set 1 to restore."
+            },
+            {
+              "id": "enemy-damage-mult",
+              "kind": "number",
+              "label": "Enemy Damage Multiplier",
+              "valueType": "number",
+              "constraints": {
+                "minimum": 0.0,
+                "maximum": 10.0,
+                "step": 0.25
+              },
+              "presentation": {
+                "submitMode": "explicit",
+                "buttonLabel": "Apply",
+                "defaultValue": 0.5
+              },
+              "write": {
+                "action": "enemy-damage-mult",
+                "valueParameter": "value"
+              },
+              "description": "Scales incoming enemy damage to the player. Set 1 to restore."
+            },
+            {
+              "id": "skill-xp-mult",
+              "kind": "number",
+              "label": "Universal Skill XP Multiplier",
+              "valueType": "number",
+              "constraints": {
+                "minimum": 1.0,
+                "maximum": 100.0,
+                "step": 1.0
+              },
+              "presentation": {
+                "submitMode": "explicit",
+                "buttonLabel": "Apply",
+                "defaultValue": 5.0
+              },
+              "write": {
+                "action": "skill-xp-mult",
+                "valueParameter": "value"
+              },
+              "description": "Multiplies XP earned across all 18 skills. Set 1 to restore."
+            },
+            {
+              "id": "native-god-mode",
+              "kind": "toggle",
+              "label": "Engine God Mode (TGM)",
+              "write": {
+                "enableAction": "native-god-mode-on",
+                "disableAction": "native-god-mode-off"
+              },
+              "description": "Toggles the engine's native god mode flag without locking achievements."
+            },
+            {
+              "id": "native-immortal-mode",
+              "kind": "toggle",
+              "label": "Engine Immortal Mode (TIM)",
+              "write": {
+                "enableAction": "native-immortal-mode-on",
+                "disableAction": "native-immortal-mode-off"
+              },
+              "description": "You take damage normally but your health can never drop to zero."
+            },
+            {
+              "id": "undetectable-ai",
+              "kind": "toggle",
+              "label": "Undetectable by AI (TDETECT)",
+              "write": {
+                "enableAction": "undetectable-ai-on",
+                "disableAction": "undetectable-ai-off"
+              },
+              "description": "Disables NPC detection checks so enemies and guards ignore you."
+            },
+            {
+              "id": "background-active",
+              "kind": "toggle",
+              "label": "Keep Running in Background",
+              "write": {
+                "enableAction": "background-active-on",
+                "disableAction": "background-active-off"
+              },
+              "description": "Keeps the game simulation running while the window is unfocused."
+            }
+          ]
+        },
+        {
+          "id": "combat-stealth",
+          "label": "Combat, Stealth & Engine Rules",
+          "widgets": [
+            {
+              "id": "full-restore",
+              "kind": "action",
+              "label": "Full Restore & Cure Diseases",
+              "action": {
+                "runnable": "full-restore"
+              },
+              "description": "Restores Health, Magicka and Stamina and dispels active diseases and debuffs."
+            },
+            {
+              "id": "noclip-tcl",
+              "kind": "toggle",
+              "label": "Walk Through Walls (Noclip)",
+              "write": {
+                "enableAction": "noclip-tcl-on",
+                "disableAction": "noclip-tcl-off"
+              }
+            },
+            {
+              "id": "freeze-combat-ai",
+              "kind": "toggle",
+              "label": "Freeze Combat AI",
+              "write": {
+                "enableAction": "freeze-combat-ai-on",
+                "disableAction": "freeze-combat-ai-off"
+              }
+            },
+            {
+              "id": "freeze-all-ai",
+              "kind": "toggle",
+              "label": "Freeze All AI",
+              "write": {
+                "enableAction": "freeze-all-ai-on",
+                "disableAction": "freeze-all-ai-off"
+              }
+            },
+            {
+              "id": "stop-combat-alarms",
+              "kind": "action",
+              "label": "Stop All Combat Alarms",
+              "action": {
+                "runnable": "stop-combat-alarms"
+              }
+            },
+            {
+              "id": "kill-nearby-hostiles",
+              "kind": "action",
+              "label": "Kill All Nearby Hostiles",
+              "action": {
+                "runnable": "kill-nearby-hostiles"
+              }
+            },
+            {
+              "id": "zero-sprint-stamina",
+              "kind": "toggle",
+              "label": "Zero Sprint Stamina Cost",
+              "write": {
+                "enableAction": "zero-sprint-stamina-on",
+                "disableAction": "zero-sprint-stamina-off"
+              }
+            },
+            {
+              "id": "turbo-sprint",
+              "kind": "toggle",
+              "label": "Turbo Sprint Speed x2.5",
+              "write": {
+                "enableAction": "turbo-sprint-on",
+                "disableAction": "turbo-sprint-off"
+              }
+            },
+            {
+              "id": "weapon-attack-speed",
+              "kind": "number",
+              "label": "Weapon Attack Speed",
+              "valueType": "number",
+              "constraints": {
+                "minimum": 1.0,
+                "maximum": 5.0,
+                "step": 0.25
+              },
+              "presentation": {
+                "submitMode": "explicit",
+                "buttonLabel": "Apply",
+                "defaultValue": 1.5
+              },
+              "write": {
+                "action": "weapon-attack-speed",
+                "valueParameter": "value"
+              },
+              "description": "Sets left and right hand weapon swing speed. Set 1 to restore."
+            },
+            {
+              "id": "uncap-armor-rating",
+              "kind": "toggle",
+              "label": "Uncap Armor Rating to 95%",
+              "write": {
+                "enableAction": "uncap-armor-rating-on",
+                "disableAction": "uncap-armor-rating-off"
+              }
+            },
+            {
+              "id": "shadow-stealth",
+              "kind": "toggle",
+              "label": "Shadow Stealth",
+              "write": {
+                "enableAction": "shadow-stealth-on",
+                "disableAction": "shadow-stealth-off"
+              }
+            },
+            {
+              "id": "silent-movement",
+              "kind": "toggle",
+              "label": "Silent Movement",
+              "write": {
+                "enableAction": "silent-movement-on",
+                "disableAction": "silent-movement-off"
+              }
+            },
+            {
+              "id": "sneak-attack-mult",
+              "kind": "number",
+              "label": "Sneak Attack Multiplier",
+              "valueType": "number",
+              "constraints": {
+                "minimum": 1.0,
+                "maximum": 20.0,
+                "step": 1.0
+              },
+              "presentation": {
+                "submitMode": "explicit",
+                "buttonLabel": "Apply",
+                "defaultValue": 5.0
+              },
+              "write": {
+                "action": "sneak-attack-mult",
+                "valueParameter": "value"
+              },
+              "description": "Scales sneak attack damage. Set 1 to restore default."
+            },
+            {
+              "id": "laser-arrows",
+              "kind": "toggle",
+              "label": "Laser Arrows (Zero Gravity & 3x Speed)",
+              "write": {
+                "enableAction": "laser-arrows-on",
+                "disableAction": "laser-arrows-off"
+              }
+            },
+            {
+              "id": "easy-lockpick-sweetspot",
+              "kind": "toggle",
+              "label": "Massive Lockpick Sweetspot",
+              "write": {
+                "enableAction": "easy-lockpick-sweetspot-on",
+                "disableAction": "easy-lockpick-sweetspot-off"
+              }
+            },
+            {
+              "id": "zero-witness-crime",
+              "kind": "toggle",
+              "label": "Zero Witness Crime Alarm",
+              "write": {
+                "enableAction": "zero-witness-crime-on",
+                "disableAction": "zero-witness-crime-off"
+              }
+            },
+            {
+              "id": "max-summons",
+              "kind": "number",
+              "label": "Max Summoned Creatures",
+              "valueType": "integer",
+              "constraints": {
+                "minimum": 1,
+                "maximum": 50,
+                "step": 1
+              },
+              "presentation": {
+                "submitMode": "explicit",
+                "buttonLabel": "Apply",
+                "defaultValue": 10
+              },
+              "write": {
+                "action": "max-summons",
+                "valueParameter": "value"
+              },
+              "description": "Increases the maximum number of simultaneous summons."
+            },
+            {
+              "id": "carry-weight-per-level",
+              "kind": "toggle",
+              "label": "Bonus Carry Weight Per Level (+50)",
+              "write": {
+                "enableAction": "carry-weight-per-level-on",
+                "disableAction": "carry-weight-per-level-off"
+              }
+            },
+            {
+              "id": "fast-dungeon-respawn",
+              "kind": "toggle",
+              "label": "Fast Dungeon & Cell Respawn",
+              "write": {
+                "enableAction": "fast-dungeon-respawn-on",
+                "disableAction": "fast-dungeon-respawn-off"
+              },
+              "description": "Reduces dungeon and cell respawn timer to 1 in-game hour."
+            },
+            {
+              "id": "waterbreathing",
+              "kind": "toggle",
+              "label": "Waterbreathing",
+              "write": {
+                "enableAction": "waterbreathing-on",
+                "disableAction": "waterbreathing-off"
+              }
+            },
+            {
+              "id": "waterwalking",
+              "kind": "toggle",
+              "label": "Waterwalking",
+              "write": {
+                "enableAction": "waterwalking-on",
+                "disableAction": "waterwalking-off"
+              }
+            },
+            {
+              "id": "spell-absorption-100",
+              "kind": "toggle",
+              "label": "100% Spell Absorption",
+              "write": {
+                "enableAction": "spell-absorption-100-on",
+                "disableAction": "spell-absorption-100-off"
+              }
+            },
+            {
+              "id": "crit-chance-100",
+              "kind": "toggle",
+              "label": "100% Critical Hit Chance",
+              "write": {
+                "enableAction": "crit-chance-100-on",
+                "disableAction": "crit-chance-100-off"
+              }
+            },
+            {
+              "id": "unarmed-brawler",
+              "kind": "toggle",
+              "label": "Unarmed Damage +200",
+              "write": {
+                "enableAction": "unarmed-brawler-on",
+                "disableAction": "unarmed-brawler-off"
+              }
+            },
+            {
+              "id": "all-resistances-100",
+              "kind": "toggle",
+              "label": "100% All Resistances",
+              "write": {
+                "enableAction": "all-resistances-100-on",
+                "disableAction": "all-resistances-100-off"
+              },
+              "description": "Grants +100% Magic, Fire, Frost, Shock, Poison and Disease resistance."
+            },
+            {
+              "id": "zero-spell-cost",
+              "kind": "toggle",
+              "label": "Zero Spell Cost (All 5 Schools)",
+              "write": {
+                "enableAction": "zero-spell-cost-on",
+                "disableAction": "zero-spell-cost-off"
+              }
+            }
+          ]
+        },
+        {
+          "id": "character-economy",
+          "label": "Character, Economy & Crafting Rules",
+          "widgets": [
+            {
+              "id": "add-septims",
+              "kind": "number",
+              "label": "Add Septims (Direct)",
+              "valueType": "integer",
+              "constraints": {
+                "minimum": 1,
+                "maximum": 9999999,
+                "step": 10000
+              },
+              "presentation": {
+                "submitMode": "explicit",
+                "buttonLabel": "Add",
+                "defaultValue": 50000
+              },
+              "write": {
+                "action": "add-septims",
+                "valueParameter": "value"
+              },
+              "description": "Adds Septims directly to your inventory on the main thread."
+            },
+            {
+              "id": "add-dragon-souls",
+              "kind": "number",
+              "label": "Add Dragon Souls",
+              "valueType": "integer",
+              "constraints": {
+                "minimum": 1,
+                "maximum": 500,
+                "step": 5
+              },
+              "presentation": {
+                "submitMode": "explicit",
+                "buttonLabel": "Add",
+                "defaultValue": 10
+              },
+              "write": {
+                "action": "add-dragon-souls",
+                "valueParameter": "value"
+              },
+              "description": "Adds Dragon Souls directly to your character."
+            },
+            {
+              "id": "level-up-once",
+              "kind": "action",
+              "label": "Advance Player Level (+1)",
+              "action": {
+                "runnable": "level-up-once"
+              }
+            },
+            {
+              "id": "set-player-level",
+              "kind": "number",
+              "label": "Set Exact Player Level",
+              "valueType": "integer",
+              "constraints": {
+                "minimum": 1,
+                "maximum": 252,
+                "step": 1
+              },
+              "presentation": {
+                "submitMode": "explicit",
+                "buttonLabel": "Set",
+                "defaultValue": 50
+              },
+              "write": {
+                "action": "set-player-level",
+                "valueParameter": "value"
+              }
+            },
+            {
+              "id": "max-all-skills",
+              "kind": "action",
+              "label": "Max All 18 Skills to 100",
+              "action": {
+                "runnable": "max-all-skills"
+              }
+            },
+            {
+              "id": "unlimited-training",
+              "kind": "toggle",
+              "label": "Unlimited Skill Training Per Level",
+              "write": {
+                "enableAction": "unlimited-training-on",
+                "disableAction": "unlimited-training-off"
+              }
+            },
+            {
+              "id": "bonus-carry-weight",
+              "kind": "number",
+              "label": "Bonus Carry Weight",
+              "valueType": "integer",
+              "constraints": {
+                "minimum": 0,
+                "maximum": 50000,
+                "step": 500
+              },
+              "presentation": {
+                "submitMode": "explicit",
+                "buttonLabel": "Apply",
+                "defaultValue": 5000
+              },
+              "write": {
+                "action": "bonus-carry-weight",
+                "valueParameter": "value"
+              },
+              "description": "Adds reversible bonus carry weight. Set 0 to remove."
+            },
+            {
+              "id": "set-player-scale",
+              "kind": "number",
+              "label": "Set Player Scale",
+              "valueType": "number",
+              "constraints": {
+                "minimum": 0.3,
+                "maximum": 3.0,
+                "step": 0.05
+              },
+              "presentation": {
+                "submitMode": "explicit",
+                "buttonLabel": "Apply",
+                "defaultValue": 1.0
+              },
+              "write": {
+                "action": "set-player-scale",
+                "valueParameter": "value"
+              },
+              "description": "Adjusts character height scale (1.0 is default)."
+            },
+            {
+              "id": "open-racemenu",
+              "kind": "action",
+              "label": "Open Character Editor (RaceMenu)",
+              "action": {
+                "runnable": "open-racemenu"
+              }
+            },
+            {
+              "id": "best-vendor-prices",
+              "kind": "toggle",
+              "label": "Best Vendor Prices",
+              "write": {
+                "enableAction": "best-vendor-prices-on",
+                "disableAction": "best-vendor-prices-off"
+              }
+            },
+            {
+              "id": "super-merchant-profit",
+              "kind": "toggle",
+              "label": "Super Merchant Profit",
+              "write": {
+                "enableAction": "super-merchant-profit-on",
+                "disableAction": "super-merchant-profit-off"
+              },
+              "description": "Buy items at 0.5x cost and sell items at 2.0x value."
+            },
+            {
+              "id": "instant-vendor-restock",
+              "kind": "toggle",
+              "label": "Instant Vendor Restock",
+              "write": {
+                "enableAction": "instant-vendor-restock-on",
+                "disableAction": "instant-vendor-restock-off"
+              }
+            },
+            {
+              "id": "pickpocket-100",
+              "kind": "toggle",
+              "label": "Guaranteed 100% Pickpocket Cap",
+              "write": {
+                "enableAction": "pickpocket-100-on",
+                "disableAction": "pickpocket-100-off"
+              }
+            },
+            {
+              "id": "workshop-boost",
+              "kind": "select",
+              "label": "Workshop Boost (Smithing / Enchanting / Alchemy)",
+              "options": [
+                {
+                  "value": "off",
+                  "label": "Off"
+                },
+                {
+                  "value": "100",
+                  "label": "+100 Safe Boost"
+                },
+                {
+                  "value": "250",
+                  "label": "+250 Master Boost"
+                }
+              ],
+              "write": {
+                "action": "workshop-boost",
+                "valueParameter": "value"
+              }
+            }
+          ]
+        },
+        {
+          "id": "survival-mode",
+          "label": "Survival Mode Decoupling",
+          "widgets": [
+            {
+              "id": "survival-mode-toggle",
+              "kind": "toggle",
+              "label": "Toggle Survival Mode",
+              "write": {
+                "enableAction": "survival-mode-toggle-on",
+                "disableAction": "survival-mode-toggle-off"
+              }
+            },
+            {
+              "id": "freeze-cold-need",
+              "kind": "toggle",
+              "label": "Clear & Freeze Cold Need",
+              "write": {
+                "enableAction": "freeze-cold-need-on",
+                "disableAction": "freeze-cold-need-off"
+              }
+            },
+            {
+              "id": "freeze-hunger-need",
+              "kind": "toggle",
+              "label": "Clear & Freeze Hunger Need",
+              "write": {
+                "enableAction": "freeze-hunger-need-on",
+                "disableAction": "freeze-hunger-need-off"
+              }
+            },
+            {
+              "id": "freeze-exhaustion-need",
+              "kind": "toggle",
+              "label": "Clear & Freeze Exhaustion Need",
+              "write": {
+                "enableAction": "freeze-exhaustion-need-on",
+                "disableAction": "freeze-exhaustion-need-off"
+              }
+            },
+            {
+              "id": "disable-survival-afflictions",
+              "kind": "toggle",
+              "label": "Disable Survival Afflictions",
+              "write": {
+                "enableAction": "disable-survival-afflictions-on",
+                "disableAction": "disable-survival-afflictions-off"
+              }
+            },
+            {
+              "id": "unlock-survival-fast-travel",
+              "kind": "action",
+              "label": "Unlock Fast Travel in Survival Mode",
+              "action": {
+                "runnable": "unlock-survival-fast-travel"
+              }
+            },
+            {
+              "id": "restore-vanilla-carry-weight",
+              "kind": "toggle",
+              "label": "Restore Vanilla Carry Weight (+300)",
+              "write": {
+                "enableAction": "restore-vanilla-carry-weight-on",
+                "disableAction": "restore-vanilla-carry-weight-off"
+              }
+            }
+          ]
+        },
+        {
+          "id": "world-time-target",
+          "label": "World, Time, Camera & Target Tools",
+          "widgets": [
+            {
+              "id": "reveal-map-fast-travel",
+              "kind": "action",
+              "label": "Reveal All Map Markers (Fast Travel)",
+              "action": {
+                "runnable": "reveal-map-fast-travel"
+              }
+            },
+            {
+              "id": "reveal-map-unvisited",
+              "kind": "action",
+              "label": "Reveal All Map Markers (Unvisited)",
+              "action": {
+                "runnable": "reveal-map-unvisited"
+              }
+            },
+            {
+              "id": "world-timescale",
+              "kind": "select",
+              "label": "World Time Scale",
+              "options": [
+                {
+                  "value": "20",
+                  "label": "Normal (20x)"
+                },
+                {
+                  "value": "0",
+                  "label": "Frozen (0x)"
+                },
+                {
+                  "value": "6",
+                  "label": "Slow Realistic (6x)"
+                },
+                {
+                  "value": "100",
+                  "label": "Fast Forward (100x)"
+                }
+              ],
+              "write": {
+                "action": "world-timescale",
+                "valueParameter": "value"
+              }
+            },
+            {
+              "id": "set-time-of-day",
+              "kind": "number",
+              "label": "Set Time of Day (Hour)",
+              "valueType": "integer",
+              "constraints": {
+                "minimum": 0,
+                "maximum": 23,
+                "step": 1
+              },
+              "presentation": {
+                "submitMode": "explicit",
+                "buttonLabel": "Set",
+                "defaultValue": 12
+              },
+              "write": {
+                "action": "set-time-of-day",
+                "valueParameter": "value"
+              }
+            },
+            {
+              "id": "free-camera-frozen",
+              "kind": "toggle",
+              "label": "Free Camera (Frozen World)",
+              "write": {
+                "enableAction": "free-camera-frozen-on",
+                "disableAction": "free-camera-frozen-off"
+              }
+            },
+            {
+              "id": "free-camera-live",
+              "kind": "toggle",
+              "label": "Free Camera (Live World)",
+              "write": {
+                "enableAction": "free-camera-live-on",
+                "disableAction": "free-camera-live-off"
+              }
+            },
+            {
+              "id": "toggle-hud",
+              "kind": "toggle",
+              "label": "Toggle HUD Visibility",
+              "write": {
+                "enableAction": "toggle-hud-on",
+                "disableAction": "toggle-hud-off"
+              }
+            },
+            {
+              "id": "set-fov",
+              "kind": "number",
+              "label": "Set Field of View (FOV)",
+              "valueType": "integer",
+              "constraints": {
+                "minimum": 40,
+                "maximum": 140,
+                "step": 5
+              },
+              "presentation": {
+                "submitMode": "explicit",
+                "buttonLabel": "Set",
+                "defaultValue": 90
+              },
+              "write": {
+                "action": "set-fov",
+                "valueParameter": "value"
+              }
+            },
+            {
+              "id": "clear-all-bounties",
+              "kind": "action",
+              "label": "Clear All Bounties in All 9 Holds",
+              "action": {
+                "runnable": "clear-all-bounties"
+              }
+            },
+            {
+              "id": "target-resurrect",
+              "kind": "action",
+              "label": "Target: Resurrect (Keep Gear)",
+              "action": {
+                "runnable": "target-resurrect"
+              }
+            },
+            {
+              "id": "target-heal",
+              "kind": "action",
+              "label": "Target: Full Heal",
+              "action": {
+                "runnable": "target-heal"
+              }
+            },
+            {
+              "id": "target-kill",
+              "kind": "action",
+              "label": "Target: Kill Instantly",
+              "action": {
+                "runnable": "target-kill"
+              }
+            },
+            {
+              "id": "target-unlock",
+              "kind": "action",
+              "label": "Target: Unlock Door or Chest",
+              "action": {
+                "runnable": "target-unlock"
+              }
+            },
+            {
+              "id": "target-inventory",
+              "kind": "action",
+              "label": "Target: Open Actor Inventory",
+              "action": {
+                "runnable": "target-inventory"
+              }
+            },
+            {
+              "id": "target-clear-stolen",
+              "kind": "action",
+              "label": "Target: Clear Stolen Ownership",
+              "action": {
+                "runnable": "target-clear-stolen"
+              }
+            },
+            {
+              "id": "target-make-follower",
+              "kind": "action",
+              "label": "Target: Make Ally & Potential Follower",
+              "action": {
+                "runnable": "target-make-follower"
+              }
+            },
+            {
+              "id": "target-make-marriable",
+              "kind": "action",
+              "label": "Target: Make Marriable",
+              "action": {
+                "runnable": "target-make-marriable"
+              }
+            },
+            {
+              "id": "target-carry-weight",
+              "kind": "toggle",
+              "label": "Target: Follower Carry Weight +5,000",
+              "write": {
+                "enableAction": "target-carry-weight-on",
+                "disableAction": "target-carry-weight-off"
+              }
+            },
+            {
+              "id": "target-restock-vendor",
+              "kind": "action",
+              "label": "Target: Restock Vendor Inventory",
+              "action": {
+                "runnable": "target-restock-vendor"
+              }
+            },
+            {
+              "id": "target-toggle-disable",
+              "kind": "toggle",
+              "label": "Target: Disable or Re-Enable Object",
+              "write": {
+                "enableAction": "target-toggle-disable-on",
+                "disableAction": "target-toggle-disable-off"
+              }
+            },
+            {
+              "id": "target-scale",
+              "kind": "number",
+              "label": "Target: Set Scale",
+              "valueType": "number",
+              "constraints": {
+                "minimum": 0.2,
+                "maximum": 5.0,
+                "step": 0.1
+              },
+              "presentation": {
+                "submitMode": "explicit",
+                "buttonLabel": "Apply",
+                "defaultValue": 1.2
+              },
+              "write": {
+                "action": "target-scale",
+                "valueParameter": "value"
+              }
+            },
+            {
+              "id": "summon-shadowmere",
+              "kind": "action",
+              "label": "Horse: Summon Shadowmere",
+              "action": {
+                "runnable": "summon-shadowmere"
+              }
+            },
+            {
+              "id": "summon-frost",
+              "kind": "action",
+              "label": "Horse: Summon Frost",
+              "action": {
+                "runnable": "summon-frost"
+              }
+            },
+            {
+              "id": "learn-arvak",
+              "kind": "action",
+              "label": "Horse: Learn Summon Arvak",
+              "action": {
+                "runnable": "learn-arvak"
+              }
+            }
+          ]
+        },
+        {
+          "id": "armory-spawner",
+          "label": "Armory, Artifacts & Live Form Spawner",
+          "widgets": []
+        },
+        {
+          "id": "perks-magic",
+          "label": "Perks, Shouts, Spells & Transformations",
+          "widgets": []
+        },
+        {
+          "id": "world-rescue",
+          "label": "Teleport Atlas, Weather, Rescue & Achievements",
+          "widgets": []
+        },
+        {
+          "id": "engine-inspector",
+          "label": "Live GMST, ActorValue, Console & Rollback",
+          "widgets": []
+        }
+      ]
+    },
+    "surfaces": [
+      {
+        "id": "armory-spawner",
+        "groupId": "armory-spawner",
+        "kind": "web-inline",
+        "label": "Armory, Artifacts & Live Form Spawner",
+        "description": "Spawn curated armor sets, weapons, artifacts, masks, skill books, or search 20,000+ live Vanilla, DLC and mod forms by plugin.",
+        "entry": "frontend/armory-spawner/index.html",
+        "presentation": {
+          "mode": "panel",
+          "size": "large"
+        },
+        "bindings": {
+          "cmd.exec": {
+            "type": "command",
+            "action": "surface-exec"
+          },
+          "item.spawn": {
+            "type": "command",
+            "action": "surface-spawn-items"
+          },
+          "books.all": {
+            "type": "command",
+            "action": "surface-grant-skill-books"
+          },
+          "form.apply": {
+            "type": "command",
+            "action": "surface-apply-form"
+          },
+          "plugins.list": {
+            "type": "query",
+            "query": "query-plugins"
+          },
+          "forms.search": {
+            "type": "query",
+            "query": "query-forms"
+          }
+        }
+      },
+      {
+        "id": "perks-magic",
+        "groupId": "perks-magic",
+        "kind": "web-inline",
+        "label": "Perks, Shouts, Spells & Transformations",
+        "description": "Unlock all 20 perk trees (273 ranks), respec perks, learn 27 shouts and 111 spells, switch Standing Stones and manage Vampire Lord or Werewolf forms.",
+        "entry": "frontend/perks-magic/index.html",
+        "presentation": {
+          "mode": "panel",
+          "size": "large"
+        },
+        "bindings": {
+          "cmd.exec": {
+            "type": "command",
+            "action": "surface-exec"
+          },
+          "perks.add": {
+            "type": "command",
+            "action": "surface-add-perks"
+          },
+          "perks.respec": {
+            "type": "command",
+            "action": "surface-respec-perks"
+          },
+          "spells.learn": {
+            "type": "command",
+            "action": "surface-learn-spells"
+          },
+          "shouts.all": {
+            "type": "command",
+            "action": "surface-unlock-all-shouts"
+          }
+        }
+      },
+      {
+        "id": "world-rescue",
+        "groupId": "world-rescue",
+        "kind": "web-inline",
+        "label": "Teleport Atlas, Weather, Rescue & Achievements",
+        "description": "41 fast-travel destinations, custom XYZ waypoints, 13 weathers, hold bounties, 13 faction peace toggles, softlock quest fixes, Survival diagnostics and 75 Steam achievements.",
+        "entry": "frontend/world-rescue/index.html",
+        "presentation": {
+          "mode": "panel",
+          "size": "large"
+        },
+        "bindings": {
+          "cmd.exec": {
+            "type": "command",
+            "action": "surface-exec"
+          },
+          "faction.peace": {
+            "type": "command",
+            "action": "surface-faction-peace"
+          },
+          "ach.unlock": {
+            "type": "command",
+            "action": "surface-unlock-achievement"
+          },
+          "wp.save": {
+            "type": "command",
+            "action": "surface-save-waypoint"
+          },
+          "wp.tp": {
+            "type": "command",
+            "action": "surface-tp-waypoint"
+          },
+          "wp.clear": {
+            "type": "command",
+            "action": "surface-clear-waypoints"
+          },
+          "wp.list": {
+            "type": "query",
+            "query": "query-waypoints"
+          },
+          "survival.read": {
+            "type": "query",
+            "query": "query-survival"
+          },
+          "forms.search": {
+            "type": "query",
+            "query": "query-forms"
+          },
+          "form.apply": {
+            "type": "command",
+            "action": "surface-apply-form"
+          }
+        }
+      },
+      {
+        "id": "engine-inspector",
+        "groupId": "engine-inspector",
+        "kind": "web-inline",
+        "label": "Live GMST, ActorValue, Console & Rollback",
+        "description": "Search and edit live GameSettings (GMST), adjust ActorValues and 18 individual skills, run achievement-safe console commands and roll back session edits.",
+        "entry": "frontend/engine-inspector/index.html",
+        "presentation": {
+          "mode": "panel",
+          "size": "large"
+        },
+        "bindings": {
+          "cmd.exec": {
+            "type": "command",
+            "action": "surface-exec"
+          },
+          "gmst.search": {
+            "type": "query",
+            "query": "query-gmsts"
+          },
+          "gmst.set": {
+            "type": "command",
+            "action": "surface-set-gmst"
+          },
+          "av.set": {
+            "type": "command",
+            "action": "surface-set-av"
+          },
+          "session.rollback": {
+            "type": "command",
+            "action": "surface-rollback-all"
+          }
+        }
+      }
+    ]
+  }
+}

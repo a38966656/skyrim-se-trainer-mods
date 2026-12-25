@@ -1,0 +1,22 @@
+{
+  "gmstTitle": "실시간 GMST 검색 및 편집 (3,619개)",
+  "gmstSearch": "키워드 (Jump / Barter / Sneak / Sprint)",
+  "btnGmstSearch": "GMST 검색",
+  "gmstVal": "새 값",
+  "btnGmstApply": "GMST 값 설정",
+  "btnGmstRestore": "원래 값 복원",
+  "avTitle": "실시간 ActorValue 및 18개 개별 스킬 편집기",
+  "avSelect": "능력치 / 스킬",
+  "avVal": "목표 값",
+  "btnAvSet": "값 적용",
+  "conTitle": "업적 유지 자유 콘솔 실행기",
+  "conInput": "콘솔 명령어 (세미콜론으로 구분)",
+  "conSelected": "선택한 대상에 실행",
+  "btnRunCmd": "명령 실행",
+  "btnRollback": "세션 내 GMST / 전역변수 / 마법부여 변경 일괄 복원",
+  "statusWaiting": "게임 연결 후 사용 가능합니다.",
+  "msgDone": "{name} 적용 완료.",
+  "msgGmstFound": "총 {total}개 중 {matched}개 일치.",
+  "errLoadSave": "{action} 실패.",
+  "errGeneric": "{action} 실패: {msg}"
+}

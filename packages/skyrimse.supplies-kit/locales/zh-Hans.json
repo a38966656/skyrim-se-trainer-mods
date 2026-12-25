@@ -1,0 +1,15 @@
+{
+  "locale": "zh-Hans",
+  "replacements": {
+    "Inventory and Crafting": "库存与制作",
+    "Manage carried items, gold, weight and crafting.": "管理携带的物品、金钱、重量和制作。",
+    "Keep Consumable Items": "保持消耗品物品",
+    "Set Gold Amount": "设置金钱数量",
+    "Open inventory first. Close and reopen it after setting the amount.": "先打开库存。设置金额后关闭并重新打开。",
+    "Set": "设置",
+    "Weightless Inventory": "无重量库存",
+    "Open inventory to clear any overburdened state.": "打开库存以清除任何超负荷状态。",
+    "Craft Without Materials": "不需要材料制作",
+    "Turn off after crafting. While active, buying houses or horses may fail.": "制作后关闭。激活时，购买房屋或马匹可能会失败。"
+  }
+}

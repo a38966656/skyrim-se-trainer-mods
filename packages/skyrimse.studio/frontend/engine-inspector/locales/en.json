@@ -1,0 +1,22 @@
+{
+  "gmstTitle": "Live GMST Search & Editor (3,619 Engine Settings)",
+  "gmstSearch": "Keyword (Jump, Barter, Sneak, Sprint, Arrow, Armor, Training)",
+  "btnGmstSearch": "Search GMST",
+  "gmstVal": "New Value",
+  "btnGmstApply": "Set GMST Value",
+  "btnGmstRestore": "Restore Original",
+  "avTitle": "Live ActorValue & Individual 18-Skill Editor",
+  "avSelect": "Attribute / Skill",
+  "avVal": "Value",
+  "btnAvSet": "Set Value",
+  "conTitle": "Achievement-Safe Freeform Console Runner",
+  "conInput": "Command(s) (semicolon-separated)",
+  "conSelected": "Run on Selected Target Reference",
+  "btnRunCmd": "Run Command",
+  "btnRollback": "Clean Rollback All Session GMST / Global / Enchant Edits",
+  "statusWaiting": "Ready when game is attached.",
+  "msgDone": "Applied: {name}.",
+  "msgGmstFound": "Matched {matched} of {total} GMSTs.",
+  "errLoadSave": "{action} failed. Load a saved game first.",
+  "errGeneric": "{action} failed: {msg}"
+}

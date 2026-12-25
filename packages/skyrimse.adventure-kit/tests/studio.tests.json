@@ -1,0 +1,841 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "id": "unlimited-health",
+      "kind": "integration",
+      "runtime": "lua",
+      "timeoutMs": 30000,
+      "fixture": {
+        "modules": [
+          {
+            "name": "SkyrimSE.exe",
+            "size": 65536
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "setup"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.adventure-kit/unlimited-health",
+          "enabled": true
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "check_unlimited_health_1"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.adventure-kit/unlimited-health",
+          "enabled": false
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "check_unlimited_health_0"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.adventure-kit/unlimited-health",
+          "enabled": true
+        },
+        {
+          "kind": "cleanup"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "restored"
+        }
+      ]
+    },
+    {
+      "id": "unlimited-stamina",
+      "kind": "integration",
+      "runtime": "lua",
+      "timeoutMs": 30000,
+      "fixture": {
+        "modules": [
+          {
+            "name": "SkyrimSE.exe",
+            "size": 65536
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "setup"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.adventure-kit/unlimited-stamina",
+          "enabled": true
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "check_unlimited_stamina_1"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.adventure-kit/unlimited-stamina",
+          "enabled": false
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "check_unlimited_stamina_0"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.adventure-kit/unlimited-stamina",
+          "enabled": true
+        },
+        {
+          "kind": "cleanup"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "restored"
+        }
+      ]
+    },
+    {
+      "id": "unlimited-mana",
+      "kind": "integration",
+      "runtime": "lua",
+      "timeoutMs": 30000,
+      "fixture": {
+        "modules": [
+          {
+            "name": "SkyrimSE.exe",
+            "size": 65536
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "setup"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.adventure-kit/unlimited-mana",
+          "enabled": true
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "check_unlimited_mana_1"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.adventure-kit/unlimited-mana",
+          "enabled": false
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "check_unlimited_mana_0"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.adventure-kit/unlimited-mana",
+          "enabled": true
+        },
+        {
+          "kind": "cleanup"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "restored"
+        }
+      ]
+    },
+    {
+      "id": "one-hit-kill",
+      "kind": "integration",
+      "runtime": "lua",
+      "timeoutMs": 30000,
+      "fixture": {
+        "modules": [
+          {
+            "name": "SkyrimSE.exe",
+            "size": 65536
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "setup"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.adventure-kit/one-hit-kill",
+          "enabled": true
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "check_one_hit_kill_1"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.adventure-kit/one-hit-kill",
+          "enabled": false
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "check_one_hit_kill_0"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.adventure-kit/one-hit-kill",
+          "enabled": true
+        },
+        {
+          "kind": "cleanup"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "restored"
+        }
+      ]
+    },
+    {
+      "id": "unlimited-perks",
+      "kind": "integration",
+      "runtime": "lua",
+      "timeoutMs": 30000,
+      "fixture": {
+        "modules": [
+          {
+            "name": "SkyrimSE.exe",
+            "size": 65536
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "setup"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.adventure-kit/unlimited-perks",
+          "enabled": true
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "check_unlimited_perks"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.adventure-kit/unlimited-perks",
+          "enabled": false
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.adventure-kit/unlimited-perks",
+          "enabled": true
+        },
+        {
+          "kind": "cleanup"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "restored"
+        }
+      ]
+    },
+    {
+      "id": "super-speed",
+      "kind": "integration",
+      "runtime": "lua",
+      "timeoutMs": 30000,
+      "fixture": {
+        "modules": [
+          {
+            "name": "SkyrimSE.exe",
+            "size": 65536
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "setup"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.adventure-kit/super-speed",
+          "enabled": true
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "check_super_speed"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.adventure-kit/super-speed",
+          "enabled": false
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.adventure-kit/super-speed",
+          "enabled": true
+        },
+        {
+          "kind": "cleanup"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "restored"
+        }
+      ]
+    },
+    {
+      "id": "instant-shout",
+      "kind": "integration",
+      "runtime": "lua",
+      "timeoutMs": 30000,
+      "fixture": {
+        "modules": [
+          {
+            "name": "SkyrimSE.exe",
+            "size": 65536
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "setup"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.adventure-kit/instant-shout",
+          "enabled": true
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "runShout"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "check_instant_shout"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.adventure-kit/instant-shout",
+          "enabled": false
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.adventure-kit/instant-shout",
+          "enabled": true
+        },
+        {
+          "kind": "cleanup"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "restored"
+        }
+      ]
+    },
+    {
+      "id": "unlimited-dragon-souls",
+      "kind": "integration",
+      "runtime": "lua",
+      "timeoutMs": 30000,
+      "fixture": {
+        "modules": [
+          {
+            "name": "SkyrimSE.exe",
+            "size": 65536
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "setup"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.adventure-kit/unlimited-dragon-souls",
+          "enabled": true
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "runSouls"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "check_unlimited_dragon_souls"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.adventure-kit/unlimited-dragon-souls",
+          "enabled": false
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.adventure-kit/unlimited-dragon-souls",
+          "enabled": true
+        },
+        {
+          "kind": "cleanup"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "restored"
+        }
+      ]
+    },
+    {
+      "id": "add-perk",
+      "kind": "integration",
+      "runtime": "lua",
+      "timeoutMs": 30000,
+      "fixture": {
+        "modules": [
+          {
+            "name": "SkyrimSE.exe",
+            "size": 65536
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "setup"
+        },
+        {
+          "kind": "action",
+          "widgetId": "skyrimse.adventure-kit/add-perk",
+          "expectError": {
+            "messageContains": "not set"
+          }
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "seedPointer"
+        },
+        {
+          "kind": "action",
+          "widgetId": "skyrimse.adventure-kit/add-perk"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "added"
+        },
+        {
+          "kind": "cleanup"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "restored"
+        }
+      ]
+    },
+    {
+      "id": "remove-perk",
+      "kind": "integration",
+      "runtime": "lua",
+      "timeoutMs": 30000,
+      "fixture": {
+        "modules": [
+          {
+            "name": "SkyrimSE.exe",
+            "size": 65536
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "setup"
+        },
+        {
+          "kind": "action",
+          "widgetId": "skyrimse.adventure-kit/remove-perk",
+          "expectError": {
+            "messageContains": "not set"
+          }
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "seedPointer"
+        },
+        {
+          "kind": "action",
+          "widgetId": "skyrimse.adventure-kit/remove-perk"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "removed"
+        },
+        {
+          "kind": "cleanup"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "restored"
+        }
+      ]
+    },
+    {
+      "id": "beast-perks",
+      "kind": "integration",
+      "runtime": "lua",
+      "timeoutMs": 30000,
+      "fixture": {
+        "modules": [
+          {
+            "name": "SkyrimSE.exe",
+            "size": 65536
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "setup"
+        },
+        {
+          "kind": "action",
+          "widgetId": "skyrimse.adventure-kit/beast-perks",
+          "value": "Keep One"
+        },
+        {
+          "kind": "action",
+          "widgetId": "skyrimse.adventure-kit/beast-perks",
+          "value": "Keep Zero"
+        },
+        {
+          "kind": "action",
+          "widgetId": "skyrimse.adventure-kit/beast-perks",
+          "value": "Unchanged"
+        },
+        {
+          "kind": "action",
+          "widgetId": "skyrimse.adventure-kit/beast-perks",
+          "value": "Keep One"
+        },
+        {
+          "kind": "cleanup"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "restored"
+        }
+      ]
+    },
+    {
+      "id": "not-ready",
+      "kind": "integration",
+      "runtime": "lua",
+      "fixture": {
+        "modules": [
+          {
+            "name": "unrelated.exe",
+            "size": 65536
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.adventure-kit/unlimited-health",
+          "enabled": true,
+          "expectError": {
+            "messageContains": "Load the game"
+          }
+        },
+        {
+          "kind": "cleanup"
+        }
+      ]
+    },
+    {
+      "id": "no-fall-damage",
+      "kind": "integration",
+      "runtime": "lua",
+      "timeoutMs": 30000,
+      "fixture": {
+        "modules": [
+          {
+            "name": "SkyrimSE.exe",
+            "size": 65536
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "setup"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.adventure-kit/no-fall-damage",
+          "enabled": true
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "check_fall_on"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.adventure-kit/no-fall-damage",
+          "enabled": false
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "check_fall_off"
+        },
+        {
+          "kind": "toggle",
+          "widgetId": "skyrimse.adventure-kit/no-fall-damage",
+          "enabled": true
+        },
+        {
+          "kind": "cleanup"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "restored"
+        }
+      ]
+    },
+    {
+      "id": "movement-speed-and-jump",
+      "kind": "integration",
+      "runtime": "lua",
+      "timeoutMs": 30000,
+      "fixture": {
+        "modules": [
+          {
+            "name": "SkyrimSE.exe",
+            "size": 65536
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "setup"
+        },
+        {
+          "kind": "action",
+          "widgetId": "skyrimse.adventure-kit/movement-speed-multiplier",
+          "value": 3.5
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "check_move_mult"
+        },
+        {
+          "kind": "action",
+          "widgetId": "skyrimse.adventure-kit/movement-speed-multiplier",
+          "value": 1.0
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "check_speed_off"
+        },
+        {
+          "kind": "action",
+          "widgetId": "skyrimse.adventure-kit/jump-height",
+          "value": 2.5
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "check_jump_on"
+        },
+        {
+          "kind": "action",
+          "widgetId": "skyrimse.adventure-kit/jump-height",
+          "value": 1.0
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "check_jump_off"
+        },
+        {
+          "kind": "cleanup"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "restored"
+        }
+      ]
+    },
+    {
+      "id": "game-speed",
+      "kind": "integration",
+      "runtime": "lua",
+      "timeoutMs": 30000,
+      "fixture": {
+        "modules": [
+          {
+            "name": "SkyrimSE.exe",
+            "size": 65536
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "setup"
+        },
+        {
+          "kind": "action",
+          "widgetId": "skyrimse.adventure-kit/game-speed",
+          "value": 2.0
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "check_game_speed_2"
+        },
+        {
+          "kind": "cleanup"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "check_game_speed_1"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "restored"
+        }
+      ]
+    },
+    {
+      "id": "perks-and-max-stats",
+      "kind": "integration",
+      "runtime": "lua",
+      "timeoutMs": 30000,
+      "fixture": {
+        "modules": [
+          {
+            "name": "SkyrimSE.exe",
+            "size": 65536
+          }
+        ]
+      },
+      "steps": [
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "setup"
+        },
+        {
+          "kind": "action",
+          "widgetId": "skyrimse.adventure-kit/set-perk-points",
+          "value": 42,
+          "expectError": {
+            "messageContains": "not set"
+          }
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "seedPointer"
+        },
+        {
+          "kind": "action",
+          "widgetId": "skyrimse.adventure-kit/set-perk-points",
+          "value": 42
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "perks_42"
+        },
+        {
+          "kind": "action",
+          "widgetId": "skyrimse.adventure-kit/set-max-health",
+          "value": 1500
+        },
+        {
+          "kind": "action",
+          "widgetId": "skyrimse.adventure-kit/set-max-magicka",
+          "value": 800
+        },
+        {
+          "kind": "action",
+          "widgetId": "skyrimse.adventure-kit/set-max-stamina",
+          "value": 600
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "stats_updated"
+        },
+        {
+          "kind": "cleanup"
+        },
+        {
+          "kind": "lua",
+          "entryFile": "tests/integration.lua",
+          "entrySymbol": "restored"
+        }
+      ]
+    }
+  ]
+}

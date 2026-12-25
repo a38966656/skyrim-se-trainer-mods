@@ -1,0 +1,300 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Armory &amp; Form Spawner</title>
+<style>
+  .row-item { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: start; cursor: pointer; }
+  .hidden { display: none; }
+</style>
+</head><body class="hm-surface">
+<main class="hm-stack">
+  <div class="hm-cluster">
+    <button id="tab-curated" class="hm-chip" type="button" aria-pressed="true">Curated Armory &amp; Artifacts</button>
+    <button id="tab-live" class="hm-chip" type="button" aria-pressed="false">Live Engine Forms &amp; Plugins</button>
+  </div>
+
+  <section id="pane-curated" class="hm-stack">
+    <div class="hm-field-grid">
+      <label class="hm-field"><span id="t-search">Search items</span>
+        <input id="search" class="hm-input" type="search" autocomplete="off">
+      </label>
+      <label class="hm-field"><span id="t-group">Category</span>
+        <select id="group" class="hm-select"></select>
+      </label>
+      <label class="hm-field"><span id="t-qty">Quantity</span>
+        <input id="qty" class="hm-input" type="number" min="1" max="99999" step="1" value="1">
+      </label>
+    </div>
+    <div class="hm-cluster">
+      <button id="btn-spawn" class="hm-button hm-button-primary" type="button" disabled>Spawn Selected</button>
+      <button id="btn-all-potions" class="hm-button hm-button-secondary hm-button-sm" type="button" disabled>Spawn All 10 Potions (x25)</button>
+      <button id="btn-all-books" class="hm-button hm-button-secondary hm-button-sm" type="button" disabled>Grant All 90 Skill Books</button>
+    </div>
+    <div id="count" class="hm-meta" aria-live="polite"></div>
+    <div id="results" class="hm-list" role="listbox"></div>
+    <section class="hm-card hm-stack-sm">
+      <label class="hm-field"><span id="t-custom">Batch FormID Spawner (comma-separated Hex FormIDs)</span>
+        <input id="custom-fids" class="hm-input" type="text" autocomplete="off" placeholder="0000000F, 0000000A">
+      </label>
+      <div class="hm-cluster">
+        <button id="btn-custom" class="hm-button hm-button-secondary hm-button-sm" type="button" disabled>Spawn Batch FormIDs</button>
+      </div>
+    </section>
+  </section>
+
+  <section id="pane-live" class="hm-stack hidden">
+    <div class="hm-cluster">
+      <button id="btn-load-live" class="hm-button hm-button-secondary" type="button" disabled>Scan Loaded Plugins &amp; Forms</button>
+    </div>
+    <div class="hm-field-grid">
+      <label class="hm-field"><span id="t-plugin">Loaded Plugin (ESM / ESP / ESL)</span>
+        <select id="live-plugin" class="hm-select"></select>
+      </label>
+      <label class="hm-field"><span id="t-kind">Form Type</span>
+        <select id="live-kind" class="hm-select"></select>
+      </label>
+      <label class="hm-field"><span id="t-live-search">Filter by Name or FormID</span>
+        <input id="live-query" class="hm-input" type="search" autocomplete="off">
+      </label>
+      <label class="hm-field"><span id="t-stage">Quest Stage (for Quests)</span>
+        <input id="live-stage" class="hm-input" type="number" min="0" max="9999" step="1" value="100">
+      </label>
+    </div>
+    <div class="hm-cluster">
+      <button id="btn-apply-live" class="hm-button hm-button-primary" type="button" disabled>Apply / Spawn Live Form</button>
+    </div>
+    <div id="live-count" class="hm-meta" aria-live="polite"></div>
+    <div id="live-results" class="hm-list" role="listbox"></div>
+  </section>
+
+  <div id="status" class="hm-description" role="status" aria-live="polite"></div>
+</main>
+<script type="module">
+import { connectLocalized, el, node, fmt, failureText, matches, rowLabel, catLabel, MAX_ROWS } from "./common.js";
+import { ARMORY } from "./armory-data.js";
+
+const FID_RX = /^[0-9a-f]{8}$/i;
+const POTIONS_CMD = "player.additem 00039BE5 25; player.additem 00039BE7 25; player.additem 00039CF3 25; player.additem 00039967 25; player.additem 00039D12 25; player.additem 000AE723 25; player.additem 0003994E 25; player.additem 00073F36 25; player.additem 00073F34 25; player.additem 00073F5A 25";
+const KINDS = ["all", "Weapon", "Armor", "Spell", "Book", "Potion", "Ingredient", "Misc", "Ammo", "SoulGem", "Perk", "Shout", "NPC", "Quest"];
+const CAT_ORDER = ["cat_armor_sets","cat_weapon_bundles","cat_resources","cat_potions","cat_daedric_weapons","cat_daedric_armors","cat_claws_keys","cat_black_books","cat_skill_books"];
+
+let tab = "curated", selected = null, liveSelected = null, busy = false, customStatus = "";
+let plugins = [], liveRows = [], liveTotal = 0, liveMatched = 0;
+
+const conn = connectLocalized(() => render(), () => { rebuildSelects(); render(); });
+function t(k, fb) { return (conn.text && conn.text[k]) || fb || k; }
+function lbl(i) { return rowLabel(i, conn.locale); }
+
+function rebuildSelects() {
+  const curG = el("group").value || "all";
+  el("group").replaceChildren();
+  for (const g of ["all", ...CAT_ORDER]) {
+    const o = node("option", "", g === "all" ? t("all", "All") : catLabel(conn.text, g));
+    o.value = g;
+    el("group").append(o);
+  }
+  el("group").value = ["all", ...CAT_ORDER].includes(curG) ? curG : "all";
+
+  const curP = el("live-plugin").value || "ALL";
+  el("live-plugin").replaceChildren();
+  const allOpt = node("option", "", t("all", "All"));
+  allOpt.value = "ALL";
+  el("live-plugin").append(allOpt);
+  for (const p of plugins) {
+    const o = node("option", "", `[${p.prefix}] ${p.name}`);
+    o.value = p.prefix;
+    el("live-plugin").append(o);
+  }
+  el("live-plugin").value = curP;
+
+  const curK = el("live-kind").value || "all";
+  el("live-kind").replaceChildren();
+  for (const k of KINDS) {
+    const o = node("option", "", k === "all" ? t("all", "All") : k);
+    o.value = k;
+    el("live-kind").append(o);
+  }
+  el("live-kind").value = KINDS.includes(curK) ? curK : "all";
+}
+
+function validQty() {
+  const n = Number(el("qty").value);
+  return Number.isInteger(n) && n >= 1 && n <= 99999;
+}
+
+function parseCustomFids() {
+  return el("custom-fids").value.split(",").map(s => s.trim()).filter(s => FID_RX.test(s));
+}
+
+function render() {
+  el("tab-curated").textContent = t("tabCurated", "Curated Armory & Artifacts");
+  el("tab-live").textContent = t("tabLive", "Live Engine Forms & Plugins");
+  el("tab-curated").setAttribute("aria-pressed", String(tab === "curated"));
+  el("tab-live").setAttribute("aria-pressed", String(tab === "live"));
+  el("pane-curated").classList.toggle("hidden", tab !== "curated");
+  el("pane-live").classList.toggle("hidden", tab !== "live");
+
+  el("t-search").textContent = t("search", "Search items");
+  el("t-group").textContent = t("group", "Category");
+  el("t-qty").textContent = t("qty", "Quantity");
+  el("btn-spawn").textContent = t("btnSpawn", "Spawn Selected");
+  el("btn-all-potions").textContent = t("btnAllPotions", "Spawn All 10 Potions (x25)");
+  el("btn-all-books").textContent = t("btnAllBooks", "Grant All 90 Skill Books");
+  el("t-custom").textContent = t("customLabel", "Batch FormID Spawner");
+  el("btn-custom").textContent = t("btnCustom", "Spawn Batch FormIDs");
+  el("t-plugin").textContent = t("pluginLabel", "Loaded Plugin");
+  el("t-kind").textContent = t("kindLabel", "Form Type");
+  el("t-live-search").textContent = t("liveSearch", "Filter by Name or FormID");
+  el("t-stage").textContent = t("stageLabel", "Quest Stage");
+  el("btn-load-live").textContent = t("btnLoadLive", "Scan Loaded Plugins & Forms");
+  el("btn-apply-live").textContent = t("btnApplyLive", "Apply / Spawn Live Form");
+  if (!customStatus) el("status").textContent = t("statusWaiting", "Ready when game is attached.");
+
+  const ready = conn.state === "active" && !busy;
+
+  if (tab === "curated") {
+    const q = el("search").value.trim().toLowerCase();
+    const g = el("group").value || "all";
+    const shown = ARMORY.filter(i => (g === "all" || i.g === g) && matches(i, q, conn.locale, conn.text));
+    el("count").textContent = shown.length > MAX_ROWS
+      ? fmt(t("countMore", "Showing {max} of {total}."), { max: MAX_ROWS, total: shown.length })
+      : fmt(t("count", "{total} entries"), { total: shown.length });
+    el("results").replaceChildren(...shown.slice(0, MAX_ROWS).map(item => {
+      const row = node("button", "hm-button hm-button-ghost row-item" + (selected && selected.id === item.id ? " hm-selected" : ""));
+      row.type = "button";
+      row.setAttribute("role", "option");
+      row.setAttribute("aria-selected", String(!!selected && selected.id === item.id));
+      row.append(node("span", "", lbl(item)), node("span", "hm-meta", catLabel(conn.text, item.g)));
+      row.addEventListener("click", () => { selected = item; if (item.qty) el("qty").value = String(item.qty); customStatus = lbl(item); el("status").textContent = customStatus; render(); });
+      return row;
+    }));
+    el("btn-spawn").disabled = !ready || !selected || !validQty();
+    el("btn-all-potions").disabled = !ready;
+    el("btn-all-books").disabled = !ready;
+    el("btn-custom").disabled = !ready || !validQty() || parseCustomFids().length === 0;
+  } else {
+    el("btn-load-live").disabled = !ready;
+    el("live-count").textContent = liveMatched > liveRows.length
+      ? fmt(t("countMore", "Showing {max} of {total}."), { max: liveRows.length, total: liveMatched })
+      : fmt(t("count", "{total} entries"), { total: liveMatched });
+    el("live-results").replaceChildren(...liveRows.map(rec => {
+      const row = node("button", "hm-button hm-button-ghost row-item" + (liveSelected && liveSelected.fid === rec.fid ? " hm-selected" : ""));
+      row.type = "button";
+      row.setAttribute("role", "option");
+      row.setAttribute("aria-selected", String(!!liveSelected && liveSelected.fid === rec.fid));
+      row.append(node("span", "", rec.name), node("span", "hm-meta", `[${rec.kind}] ${rec.fid}`));
+      row.addEventListener("click", () => { liveSelected = rec; customStatus = `${rec.name} (${rec.fid})`; el("status").textContent = customStatus; render(); });
+      return row;
+    }));
+    el("btn-apply-live").disabled = !ready || !liveSelected;
+  }
+}
+
+async function queryLive() {
+  if (!conn.sdk || conn.state !== "active" || busy) return;
+  busy = true; render();
+  try {
+    const res = await conn.sdk.queries.execute("forms.search", {
+      plugin: el("live-plugin").value || "ALL",
+      kind: el("live-kind").value || "all",
+      query: el("live-query").value.trim(),
+      limit: 80,
+    });
+    liveRows = (res && res.rows) || [];
+    liveTotal = (res && res.total) || 0;
+    liveMatched = (res && res.matched) || 0;
+    liveSelected = null;
+  } catch (e) { customStatus = failureText(conn.text, t("btnLoadLive", "Scan"), e); el("status").textContent = customStatus; }
+  finally { busy = false; render(); }
+}
+
+el("tab-curated").addEventListener("click", () => { tab = "curated"; render(); });
+el("tab-live").addEventListener("click", () => { tab = "live"; render(); });
+for (const id of ["search", "qty", "custom-fids"]) el(id).addEventListener("input", render);
+el("group").addEventListener("change", render);
+el("live-plugin").addEventListener("change", queryLive);
+el("live-kind").addEventListener("change", queryLive);
+el("live-query").addEventListener("input", () => { if (plugins.length || liveTotal) queryLive(); });
+
+el("btn-spawn").addEventListener("click", async () => {
+  if (!selected || busy) return;
+  busy = true; render();
+  try {
+    if (selected.cmd) {
+      await conn.sdk.commands.execute("cmd.exec", { command: selected.cmd });
+    } else {
+      await conn.sdk.commands.execute("item.spawn", { formIds: [selected.fid], quantity: Number(el("qty").value) });
+    }
+    customStatus = fmt(t("msgSpawned", "Spawned {name}."), { name: lbl(selected) });
+    el("status").textContent = customStatus;
+  } catch (e) { customStatus = failureText(conn.text, t("btnSpawn", "Spawn"), e); el("status").textContent = customStatus; }
+  finally { busy = false; render(); }
+});
+
+el("btn-all-potions").addEventListener("click", async () => {
+  if (busy) return;
+  busy = true; render();
+  try {
+    await conn.sdk.commands.execute("cmd.exec", { command: POTIONS_CMD });
+    customStatus = t("msgPotions", "Spawned all 10 potions.");
+    el("status").textContent = customStatus;
+  } catch (e) { customStatus = failureText(conn.text, t("btnAllPotions", "Spawn"), e); el("status").textContent = customStatus; }
+  finally { busy = false; render(); }
+});
+
+el("btn-all-books").addEventListener("click", async () => {
+  if (busy) return;
+  busy = true; render();
+  try {
+    await conn.sdk.commands.execute("books.all", {});
+    customStatus = t("msgBooks", "Added all 90 Skill Books.");
+    el("status").textContent = customStatus;
+  } catch (e) { customStatus = failureText(conn.text, t("btnAllBooks", "Grant"), e); el("status").textContent = customStatus; }
+  finally { busy = false; render(); }
+});
+
+el("btn-custom").addEventListener("click", async () => {
+  const fids = parseCustomFids();
+  if (!fids.length || busy) return;
+  busy = true; render();
+  try {
+    const qty = Number(el("qty").value);
+    await conn.sdk.commands.execute("item.spawn", { formIds: fids, quantity: qty });
+    customStatus = fmt(t("msgBatch", "Spawned {count} FormID(s)."), { count: fids.length, qty });
+    el("status").textContent = customStatus;
+  } catch (e) { customStatus = failureText(conn.text, t("btnCustom", "Spawn"), e); el("status").textContent = customStatus; }
+  finally { busy = false; render(); }
+});
+
+el("btn-load-live").addEventListener("click", async () => {
+  if (busy) return;
+  busy = true; render();
+  try {
+    const pRes = await conn.sdk.queries.execute("plugins.list", {});
+    plugins = (pRes && pRes.plugins) || [];
+    rebuildSelects();
+    const fRes = await conn.sdk.queries.execute("forms.search", { plugin: "ALL", kind: "all", query: "", limit: 80 });
+    liveRows = (fRes && fRes.rows) || [];
+    liveTotal = (fRes && fRes.total) || 0;
+    liveMatched = (fRes && fRes.matched) || 0;
+    customStatus = fmt(t("msgLiveScanned", "Loaded {plugins} plugins and {forms} forms."), { plugins: plugins.length, forms: liveTotal });
+    el("status").textContent = customStatus;
+  } catch (e) { customStatus = failureText(conn.text, t("btnLoadLive", "Scan"), e); el("status").textContent = customStatus; }
+  finally { busy = false; render(); }
+});
+
+el("btn-apply-live").addEventListener("click", async () => {
+  if (!liveSelected || busy) return;
+  busy = true; render();
+  try {
+    await conn.sdk.commands.execute("form.apply", {
+      fid: liveSelected.fid,
+      action: liveSelected.action,
+      quantity: Math.max(1, Math.floor(Number(el("qty").value) || 1)),
+      stage: Math.max(0, Math.floor(Number(el("live-stage").value) || 100)),
+    });
+    customStatus = fmt(t("msgSpawned", "Applied {name}."), { name: liveSelected.name });
+    el("status").textContent = customStatus;
+  } catch (e) { customStatus = failureText(conn.text, t("btnApplyLive", "Apply"), e); el("status").textContent = customStatus; }
+  finally { busy = false; render(); }
+});
+</script>
+</body></html>

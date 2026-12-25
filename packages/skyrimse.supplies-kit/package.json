@@ -1,0 +1,168 @@
+{
+  "id": "skyrimse.supplies-kit",
+  "version": "1.1.0",
+  "displayName": "Inventory and Crafting",
+  "description": "Manage carried items, gold, weight and crafting.",
+  "accessPolicy": "free",
+  "visibility": "public",
+  "discovery": "listed",
+  "required": false,
+  "runtime": {
+    "files": [
+      {
+        "path": "lua/hook.lua",
+        "runtime": "lua"
+      },
+      {
+        "path": "lua/main.lua",
+        "runtime": "lua"
+      },
+      {
+        "path": "lua/specs.lua",
+        "runtime": "lua"
+      }
+    ],
+    "runnables": [
+      {
+        "id": "enable",
+        "kind": "enable",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "enable"
+      },
+      {
+        "id": "disable",
+        "kind": "disable",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "disable"
+      },
+      {
+        "id": "unlimited-items-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "unlimited_items_on"
+      },
+      {
+        "id": "unlimited-items-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "unlimited_items_off"
+      },
+      {
+        "id": "set-gold",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "set_gold",
+        "parameterSchema": {
+          "type": "object",
+          "required": [
+            "amount"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "amount": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 99999999
+            }
+          }
+        }
+      },
+      {
+        "id": "unlimited-weight-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "unlimited_weight_on"
+      },
+      {
+        "id": "unlimited-weight-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "unlimited_weight_off"
+      },
+      {
+        "id": "easy-crafting-on",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "easy_crafting_on"
+      },
+      {
+        "id": "easy-crafting-off",
+        "kind": "action",
+        "runtime": "lua",
+        "entryFile": "lua/main.lua",
+        "entrySymbol": "easy_crafting_off"
+      }
+    ]
+  },
+  "frontend": {
+    "hosted": {
+      "schemaVersion": 1,
+      "groups": [
+        {
+          "id": "controls",
+          "label": "Inventory and Crafting",
+          "widgets": [
+            {
+              "id": "unlimited-items",
+              "kind": "toggle",
+              "label": "Keep Consumable Items",
+              "write": {
+                "enableAction": "unlimited-items-on",
+                "disableAction": "unlimited-items-off"
+              }
+            },
+            {
+              "id": "set-gold",
+              "kind": "number",
+              "label": "Set Gold Amount",
+              "description": "Open inventory first. Close and reopen it after setting the amount.",
+              "valueType": "integer",
+              "constraints": {
+                "minimum": 0,
+                "maximum": 99999999,
+                "step": 500
+              },
+              "presentation": {
+                "submitMode": "explicit",
+                "buttonLabel": "Set",
+                "defaultValue": 10000
+              },
+              "write": {
+                "action": "set-gold",
+                "valueParameter": "amount"
+              }
+            },
+            {
+              "id": "unlimited-weight",
+              "kind": "toggle",
+              "label": "Weightless Inventory",
+              "description": "Open inventory to clear any overburdened state.",
+              "write": {
+                "enableAction": "unlimited-weight-on",
+                "disableAction": "unlimited-weight-off"
+              }
+            },
+            {
+              "id": "easy-crafting",
+              "kind": "toggle",
+              "label": "Craft Without Materials",
+              "description": "Turn off after crafting. While active, buying houses or horses may fail.",
+              "write": {
+                "enableAction": "easy-crafting-on",
+                "disableAction": "easy-crafting-off"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

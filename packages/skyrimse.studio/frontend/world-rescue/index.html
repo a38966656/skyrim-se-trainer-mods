@@ -1,0 +1,382 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>World, Rescue &amp; Achievements</title>
+<style>
+  .row-item { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; text-align: start; cursor: pointer; }
+  .hidden { display: none; }
+</style>
+</head><body class="hm-surface">
+<main class="hm-stack">
+  <div class="hm-cluster">
+    <button id="tab-tp" class="hm-chip" type="button" aria-pressed="true">Teleport</button>
+    <button id="tab-env" class="hm-chip" type="button" aria-pressed="false">Weather &amp; Factions</button>
+    <button id="tab-rescue" class="hm-chip" type="button" aria-pressed="false">Quest Rescue</button>
+    <button id="tab-ach" class="hm-chip" type="button" aria-pressed="false">Achievements</button>
+  </div>
+
+  <section id="pane-tp" class="hm-stack">
+    <div class="hm-field-grid">
+      <label class="hm-field"><span id="t-tp-search">Search</span>
+        <input id="tp-search" class="hm-input" type="search" autocomplete="off">
+      </label>
+      <label class="hm-field"><span id="t-tp-group">Region</span>
+        <select id="tp-group" class="hm-select"></select>
+      </label>
+    </div>
+    <div class="hm-cluster">
+      <button id="btn-tp" class="hm-button hm-button-primary" type="button" disabled>Teleport</button>
+    </div>
+    <div id="tp-list" class="hm-list" role="listbox"></div>
+    <section class="hm-card hm-stack-sm">
+      <strong id="t-wp-title">Custom XYZ Waypoints</strong>
+      <div id="wp-pos" class="hm-meta"></div>
+      <div class="hm-field-grid">
+        <label class="hm-field"><span id="t-wp-name">Waypoint Name</span>
+          <input id="wp-name" class="hm-input" type="text" autocomplete="off" placeholder="Camp">
+        </label>
+      </div>
+      <div class="hm-cluster">
+        <button id="btn-wp-save" class="hm-button hm-button-secondary hm-button-sm" type="button" disabled>Save Position</button>
+        <button id="btn-wp-refresh" class="hm-button hm-button-ghost hm-button-sm" type="button" disabled>Read XYZ</button>
+        <button id="btn-wp-clear" class="hm-button hm-button-ghost hm-button-sm" type="button" disabled>Clear All</button>
+      </div>
+      <div id="wp-list" class="hm-list"></div>
+    </section>
+  </section>
+
+  <section id="pane-env" class="hm-stack hidden">
+    <section class="hm-card hm-stack-sm">
+      <strong id="t-weather-title">Weather Presets</strong>
+      <div class="hm-control-group">
+        <select id="weather-sel" class="hm-select"></select>
+        <button id="btn-weather" class="hm-button hm-button-primary hm-button-sm" type="button" disabled>Set Weather</button>
+      </div>
+    </section>
+    <section class="hm-card hm-stack-sm">
+      <strong id="t-bounty-title">Clear Bounty by Hold</strong>
+      <div class="hm-control-group">
+        <select id="bounty-sel" class="hm-select"></select>
+        <button id="btn-bounty" class="hm-button hm-button-secondary hm-button-sm" type="button" disabled>Clear Bounty</button>
+      </div>
+    </section>
+    <section class="hm-card hm-stack-sm">
+      <strong id="t-faction-title">Faction Diplomacy</strong>
+      <select id="faction-sel" class="hm-select"></select>
+      <div class="hm-cluster">
+        <button id="btn-peace-on" class="hm-button hm-button-primary hm-button-sm" type="button" disabled>Make Peaceful</button>
+        <button id="btn-peace-off" class="hm-button hm-button-ghost hm-button-sm" type="button" disabled>Restore Hostile</button>
+      </div>
+    </section>
+  </section>
+
+  <section id="pane-rescue" class="hm-stack hidden">
+    <section class="hm-card hm-stack-sm">
+      <strong id="t-rescue-title">Softlock Quest &amp; Save Fixes</strong>
+      <select id="rescue-sel" class="hm-select"></select>
+      <div class="hm-cluster">
+        <button id="btn-rescue" class="hm-button hm-button-primary hm-button-sm" type="button" disabled>Run Fix</button>
+      </div>
+    </section>
+    <section class="hm-card hm-stack-sm">
+      <strong id="t-comp-title">Summon &amp; Resurrect Lost Companion</strong>
+      <div class="hm-control-group">
+        <select id="comp-sel" class="hm-select"></select>
+        <button id="btn-comp" class="hm-button hm-button-secondary hm-button-sm" type="button" disabled>Summon</button>
+      </div>
+    </section>
+    <section class="hm-card hm-stack-sm">
+      <strong id="t-surv-title">Survival Mode Diagnostics</strong>
+      <div class="hm-cluster">
+        <button id="btn-surv" class="hm-button hm-button-secondary hm-button-sm" type="button" disabled>Inspect</button>
+      </div>
+      <div id="surv-out" class="hm-meta"></div>
+    </section>
+    <section class="hm-card hm-stack-sm">
+      <strong id="t-quest-title">Advance Any Loaded Quest Stage</strong>
+      <div class="hm-field-grid">
+        <label class="hm-field"><span id="t-quest-q">Quest Keyword</span>
+          <input id="quest-q" class="hm-input" type="search" autocomplete="off" placeholder="MS11">
+        </label>
+        <label class="hm-field"><span id="t-quest-stage">Stage</span>
+          <input id="quest-stage" class="hm-input" type="number" min="0" max="9999" step="1" value="100">
+        </label>
+      </div>
+      <div class="hm-cluster">
+        <button id="btn-quest-search" class="hm-button hm-button-secondary hm-button-sm" type="button" disabled>Search Quests</button>
+        <button id="btn-quest-set" class="hm-button hm-button-primary hm-button-sm" type="button" disabled>Set Quest Stage</button>
+      </div>
+      <div id="quest-list" class="hm-list" role="listbox"></div>
+    </section>
+  </section>
+
+  <section id="pane-ach" class="hm-stack hidden">
+    <div id="t-ach-hint" class="hm-meta"></div>
+    <div class="hm-field-grid">
+      <label class="hm-field"><span id="t-ach-search">Search</span>
+        <input id="ach-search" class="hm-input" type="search" autocomplete="off">
+      </label>
+    </div>
+    <div class="hm-cluster">
+      <button id="btn-ach" class="hm-button hm-button-primary" type="button" disabled>Unlock Achievement</button>
+    </div>
+    <div id="ach-list" class="hm-list" role="listbox"></div>
+  </section>
+
+  <div id="status" class="hm-description" role="status" aria-live="polite"></div>
+</main>
+<script type="module">
+import { connectLocalized, el, node, fmt, failureText, matches, rowLabel, catLabel } from "./common.js";
+import { TELEPORTS, WEATHERS, BOUNTIES, FACTIONS, RESCUES, COMPANIONS, ACHIEVEMENTS } from "./world-data.js";
+
+const TP_CATS = ["cat_tp_cities","cat_tp_homes","cat_tp_landmarks"];
+let tab = "tp", selTp = null, selAch = null, selQuest = null, busy = false, customStatus = "";
+let wpData = { pos: null, waypoints: [] }, questRows = [];
+
+const conn = connectLocalized(() => render(), () => { rebuildSelects(); render(); });
+function t(k, fb) { return (conn.text && conn.text[k]) || fb || k; }
+function lbl(i) { return rowLabel(i, conn.locale); }
+
+function fillSelect(id, items, valFn) {
+  const cur = el(id).value;
+  el(id).replaceChildren();
+  for (const item of items) {
+    const o = node("option", "", lbl(item));
+    o.value = valFn(item);
+    el(id).append(o);
+  }
+  if (cur && [...el(id).options].some(o => o.value === cur)) el(id).value = cur;
+}
+
+function rebuildSelects() {
+  const curG = el("tp-group").value || "all";
+  el("tp-group").replaceChildren();
+  for (const g of ["all", ...TP_CATS]) {
+    const o = node("option", "", g === "all" ? t("all", "All") : catLabel(conn.text, g));
+    o.value = g;
+    el("tp-group").append(o);
+  }
+  el("tp-group").value = ["all", ...TP_CATS].includes(curG) ? curG : "all";
+  fillSelect("weather-sel", WEATHERS, x => x.cmd);
+  fillSelect("bounty-sel", BOUNTIES, x => x.cmd);
+  fillSelect("faction-sel", FACTIONS, x => x.fid);
+  fillSelect("rescue-sel", RESCUES, x => x.cmd);
+  fillSelect("comp-sel", COMPANIONS, x => x.fid);
+}
+
+function render() {
+  el("tab-tp").textContent = t("tabTp", "Teleport");
+  el("tab-env").textContent = t("tabEnv", "Weather & Factions");
+  el("tab-rescue").textContent = t("tabRescue", "Quest Rescue");
+  el("tab-ach").textContent = t("tabAch", "Achievements");
+  for (const k of ["tp","env","rescue","ach"]) {
+    el("tab-" + k).setAttribute("aria-pressed", String(tab === k));
+    el("pane-" + k).classList.toggle("hidden", tab !== k);
+  }
+  el("t-tp-search").textContent = t("search", "Search");
+  el("t-tp-group").textContent = t("group", "Region");
+  el("btn-tp").textContent = t("btnTp", "Teleport");
+  el("t-wp-title").textContent = t("wpTitle", "Custom Waypoints");
+  el("t-wp-name").textContent = t("wpName", "Waypoint Name");
+  el("btn-wp-save").textContent = t("btnWpSave", "Save Position");
+  el("btn-wp-refresh").textContent = t("btnWpRefresh", "Read XYZ");
+  el("btn-wp-clear").textContent = t("btnWpClear", "Clear All");
+  el("t-weather-title").textContent = t("weatherTitle", "Weather Presets");
+  el("btn-weather").textContent = t("btnWeather", "Set Weather");
+  el("t-bounty-title").textContent = t("bountyTitle", "Clear Bounty");
+  el("btn-bounty").textContent = t("btnBounty", "Clear Hold Bounty");
+  el("t-faction-title").textContent = t("factionTitle", "Faction Diplomacy");
+  el("btn-peace-on").textContent = t("btnPeaceOn", "Make Peaceful");
+  el("btn-peace-off").textContent = t("btnPeaceOff", "Restore Hostile");
+  el("t-rescue-title").textContent = t("rescueTitle", "Quest Rescue");
+  el("btn-rescue").textContent = t("btnRescue", "Run Fix");
+  el("t-comp-title").textContent = t("compTitle", "Summon Companion");
+  el("btn-comp").textContent = t("btnComp", "Summon");
+  el("t-surv-title").textContent = t("survTitle", "Survival Diagnostics");
+  el("btn-surv").textContent = t("btnSurv", "Inspect");
+  el("t-quest-title").textContent = t("questTitle", "Advance Quest Stage");
+  el("t-quest-q").textContent = t("questQuery", "Quest Keyword");
+  el("t-quest-stage").textContent = t("questStage", "Target Stage");
+  el("btn-quest-search").textContent = t("btnQuestSearch", "Search Quests");
+  el("btn-quest-set").textContent = t("btnQuestSet", "Set Quest Stage");
+  el("t-ach-hint").textContent = t("achHint", "");
+  el("t-ach-search").textContent = t("search", "Search");
+  el("btn-ach").textContent = t("btnAch", "Unlock Achievement");
+  if (!customStatus) el("status").textContent = t("statusWaiting", "Ready.");
+
+  const ready = conn.state === "active" && !busy;
+
+  if (tab === "tp") {
+    const q = el("tp-search").value.trim().toLowerCase();
+    const g = el("tp-group").value || "all";
+    const shown = TELEPORTS.filter(i => (g === "all" || i.g === g) && matches(i, q, conn.locale, conn.text));
+    el("tp-list").replaceChildren(...shown.map(item => {
+      const row = node("button", "hm-button hm-button-ghost row-item" + (selTp && selTp.id === item.id ? " hm-selected" : ""));
+      row.type = "button";
+      row.setAttribute("role", "option");
+      row.setAttribute("aria-selected", String(!!selTp && selTp.id === item.id));
+      row.append(node("span", "", lbl(item)), node("span", "hm-meta", catLabel(conn.text, item.g)));
+      row.addEventListener("click", () => { selTp = item; customStatus = lbl(item); el("status").textContent = customStatus; render(); });
+      return row;
+    }));
+    el("btn-tp").disabled = !ready || !selTp;
+    el("btn-wp-save").disabled = !ready;
+    el("btn-wp-refresh").disabled = !ready;
+    el("btn-wp-clear").disabled = !ready || !(wpData.waypoints && wpData.waypoints.length);
+    el("wp-pos").textContent = wpData.pos ? `X=${wpData.pos.x.toFixed(0)}  Y=${wpData.pos.y.toFixed(0)}  Z=${wpData.pos.z.toFixed(0)}` : "";
+    el("wp-list").replaceChildren(...(wpData.waypoints || []).map((w, idx) => {
+      const row = node("div", "row-item");
+      row.append(node("span", "", `${w.name} (${w.x.toFixed(0)}, ${w.y.toFixed(0)}, ${w.z.toFixed(0)})`));
+      const btn = node("button", "hm-button hm-button-secondary hm-button-sm", t("btnWpGo", "Teleport"));
+      btn.type = "button";
+      btn.disabled = !ready;
+      btn.addEventListener("click", async () => {
+        if (busy) return;
+        busy = true; render();
+        try { await conn.sdk.commands.execute("wp.tp", { index: idx + 1 }); customStatus = fmt(t("msgDone"), { name: w.name }); el("status").textContent = customStatus; }
+        catch (e) { customStatus = failureText(conn.text, t("btnWpGo"), e); el("status").textContent = customStatus; }
+        finally { busy = false; render(); }
+      });
+      row.append(btn);
+      return row;
+    }));
+  } else if (tab === "env") {
+    for (const id of ["btn-weather","btn-bounty","btn-peace-on","btn-peace-off"]) el(id).disabled = !ready;
+  } else if (tab === "rescue") {
+    for (const id of ["btn-rescue","btn-comp","btn-surv","btn-quest-search"]) el(id).disabled = !ready;
+    el("btn-quest-set").disabled = !ready || !selQuest;
+    el("quest-list").replaceChildren(...questRows.map(q => {
+      const row = node("button", "hm-button hm-button-ghost row-item" + (selQuest && selQuest.fid === q.fid ? " hm-selected" : ""));
+      row.type = "button";
+      row.setAttribute("role", "option");
+      row.setAttribute("aria-selected", String(!!selQuest && selQuest.fid === q.fid));
+      row.append(node("span", "", q.name), node("span", "hm-meta", q.fid));
+      row.addEventListener("click", () => { selQuest = q; render(); });
+      return row;
+    }));
+  } else {
+    const q = el("ach-search").value.trim().toLowerCase();
+    const shown = ACHIEVEMENTS.filter(a => !q || a.en.toLowerCase().includes(q));
+    el("ach-list").replaceChildren(...shown.map(a => {
+      const row = node("button", "hm-button hm-button-ghost row-item" + (selAch && selAch.num === a.num ? " hm-selected" : ""));
+      row.type = "button";
+      row.setAttribute("role", "option");
+      row.setAttribute("aria-selected", String(!!selAch && selAch.num === a.num));
+      row.append(node("span", "", a.en));
+      row.addEventListener("click", () => { selAch = a; customStatus = a.en; el("status").textContent = customStatus; render(); });
+      return row;
+    }));
+    el("btn-ach").disabled = !ready || !selAch;
+  }
+}
+
+for (const k of ["tp","env","rescue","ach"]) el("tab-" + k).addEventListener("click", () => { tab = k; render(); });
+el("tp-search").addEventListener("input", render);
+el("tp-group").addEventListener("change", render);
+el("ach-search").addEventListener("input", render);
+
+async function runCmd(command, name) {
+  if (busy) return;
+  busy = true; render();
+  try { await conn.sdk.commands.execute("cmd.exec", { command }); customStatus = fmt(t("msgDone"), { name }); el("status").textContent = customStatus; }
+  catch (e) { customStatus = failureText(conn.text, name, e); el("status").textContent = customStatus; }
+  finally { busy = false; render(); }
+}
+
+el("btn-tp").addEventListener("click", () => { if (selTp) runCmd(selTp.cmd, lbl(selTp)); });
+el("btn-weather").addEventListener("click", () => runCmd(el("weather-sel").value, el("weather-sel").selectedOptions[0]?.textContent || ""));
+el("btn-bounty").addEventListener("click", () => runCmd(el("bounty-sel").value, el("bounty-sel").selectedOptions[0]?.textContent || ""));
+el("btn-rescue").addEventListener("click", () => runCmd(el("rescue-sel").value, el("rescue-sel").selectedOptions[0]?.textContent || ""));
+el("btn-comp").addEventListener("click", () => {
+  const fid = el("comp-sel").value;
+  runCmd(`prid ${fid}; enable; resurrect 1; moveto player`, el("comp-sel").selectedOptions[0]?.textContent || fid);
+});
+
+async function setPeace(peace) {
+  if (busy) return;
+  busy = true; render();
+  try {
+    await conn.sdk.commands.execute("faction.peace", { fid: el("faction-sel").value, peace });
+    customStatus = fmt(t("msgDone"), { name: el("faction-sel").selectedOptions[0]?.textContent || "" });
+    el("status").textContent = customStatus;
+  } catch (e) { customStatus = failureText(conn.text, t("factionTitle"), e); el("status").textContent = customStatus; }
+  finally { busy = false; render(); }
+}
+el("btn-peace-on").addEventListener("click", () => setPeace(true));
+el("btn-peace-off").addEventListener("click", () => setPeace(false));
+
+async function refreshWaypoints() {
+  const res = await conn.sdk.queries.execute("wp.list", {});
+  wpData = res || { pos: null, waypoints: [] };
+}
+el("btn-wp-refresh").addEventListener("click", async () => {
+  if (busy) return;
+  busy = true; render();
+  try { await refreshWaypoints(); }
+  catch (e) { customStatus = failureText(conn.text, t("btnWpRefresh"), e); el("status").textContent = customStatus; }
+  finally { busy = false; render(); }
+});
+el("btn-wp-save").addEventListener("click", async () => {
+  if (busy) return;
+  busy = true; render();
+  try {
+    await conn.sdk.commands.execute("wp.save", { name: el("wp-name").value.trim() || "Waypoint" });
+    await refreshWaypoints();
+    customStatus = fmt(t("msgDone"), { name: t("btnWpSave") });
+    el("status").textContent = customStatus;
+  } catch (e) { customStatus = failureText(conn.text, t("btnWpSave"), e); el("status").textContent = customStatus; }
+  finally { busy = false; render(); }
+});
+el("btn-wp-clear").addEventListener("click", async () => {
+  if (busy) return;
+  busy = true; render();
+  try { await conn.sdk.commands.execute("wp.clear", {}); await refreshWaypoints(); }
+  catch (e) { customStatus = failureText(conn.text, t("btnWpClear"), e); el("status").textContent = customStatus; }
+  finally { busy = false; render(); }
+});
+
+el("btn-surv").addEventListener("click", async () => {
+  if (busy) return;
+  busy = true; render();
+  try {
+    const s = await conn.sdk.queries.execute("survival.read", {});
+    el("surv-out").textContent = (!s || !s.loaded)
+      ? t("survNotLoaded", "Survival Mode not loaded.")
+      : `Enabled=${s.enabled ? "YES" : "NO"} | Cold=${s.coldNeed.toFixed(1)} (${s.coldPenalty.toFixed(0)}%) | Hunger=${s.hungerNeed.toFixed(1)} (${s.hungerPenalty.toFixed(0)}%) | Exhaustion=${s.exhaustionNeed.toFixed(1)} (${s.exhaustionPenalty.toFixed(0)}%) | Temp=${s.temperature.toFixed(1)}`;
+  } catch (e) { customStatus = failureText(conn.text, t("btnSurv"), e); el("status").textContent = customStatus; }
+  finally { busy = false; render(); }
+});
+
+el("btn-quest-search").addEventListener("click", async () => {
+  if (busy) return;
+  busy = true; render();
+  try {
+    const res = await conn.sdk.queries.execute("forms.search", { plugin: "ALL", kind: "Quest", query: el("quest-q").value.trim(), limit: 60 });
+    questRows = (res && res.rows) || [];
+    selQuest = null;
+  } catch (e) { customStatus = failureText(conn.text, t("btnQuestSearch"), e); el("status").textContent = customStatus; }
+  finally { busy = false; render(); }
+});
+
+el("btn-quest-set").addEventListener("click", async () => {
+  if (!selQuest || busy) return;
+  busy = true; render();
+  try {
+    const stg = Math.max(0, Math.floor(Number(el("quest-stage").value) || 100));
+    await conn.sdk.commands.execute("form.apply", { fid: selQuest.fid, action: "quest", stage: stg });
+    customStatus = fmt(t("msgDone"), { name: `${selQuest.name} -> ${stg}` });
+    el("status").textContent = customStatus;
+  } catch (e) { customStatus = failureText(conn.text, t("btnQuestSet"), e); el("status").textContent = customStatus; }
+  finally { busy = false; render(); }
+});
+
+el("btn-ach").addEventListener("click", async () => {
+  if (!selAch || busy) return;
+  busy = true; render();
+  try {
+    await conn.sdk.commands.execute("ach.unlock", { id: selAch.num });
+    customStatus = fmt(t("msgDone"), { name: selAch.en });
+    el("status").textContent = customStatus;
+  } catch (e) { customStatus = failureText(conn.text, t("btnAch"), e); el("status").textContent = customStatus; }
+  finally { busy = false; render(); }
+});
+</script>
+</body></html>

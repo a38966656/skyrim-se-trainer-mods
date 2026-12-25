@@ -1,0 +1,15 @@
+{
+  "locale": "ko",
+  "replacements": {
+    "Inventory and Crafting": "인벤토리 및 제작",
+    "Manage carried items, gold, weight and crafting.": "휴대 항목, 금화, 무게 및 제작을 관리합니다.",
+    "Keep Consumable Items": "소비 아이템 유지",
+    "Set Gold Amount": "금화 수량 설정",
+    "Open inventory first. Close and reopen it after setting the amount.": "먼저 인벤토리를 여십시오. 금액을 설정한 후 닫았다가 다시 여십시오.",
+    "Set": "설정",
+    "Weightless Inventory": "무게 없는 인벤토리",
+    "Open inventory to clear any overburdened state.": "인벤토리를 열어 과부하 상태를 해제하십시오.",
+    "Craft Without Materials": "재료 없이 제작",
+    "Turn off after crafting. While active, buying houses or horses may fail.": "제작 후 끕니다. 활성화되어 있는 동안 집이나 말을 구매할 수 없을 수 있습니다."
+  }
+}

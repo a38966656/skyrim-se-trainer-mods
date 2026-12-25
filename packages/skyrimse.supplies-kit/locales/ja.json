@@ -1,0 +1,15 @@
+{
+  "locale": "ja",
+  "replacements": {
+    "Inventory and Crafting": "インベントリとクラフト",
+    "Manage carried items, gold, weight and crafting.": "携帯品、ゴールド、重量、クラフトを管理します。",
+    "Keep Consumable Items": "消費アイテムを保持",
+    "Set Gold Amount": "ゴール数を設定",
+    "Open inventory first. Close and reopen it after setting the amount.": "最初にインベントリを開きます。金額を設定した後、閉じて再度開きます。",
+    "Set": "設定",
+    "Weightless Inventory": "軽量インベントリ",
+    "Open inventory to clear any overburdened state.": "インベントリを開いて過負荷状態を解除します。",
+    "Craft Without Materials": "材料なしで作成",
+    "Turn off after crafting. While active, buying houses or horses may fail.": "クラフト後にオフにします。有効な場合、家や馬の購入に失敗する可能性があります。"
+  }
+}

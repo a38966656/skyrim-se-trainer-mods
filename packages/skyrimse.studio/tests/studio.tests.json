@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "id": "native-patches-and-bridge",
+      "kind": "integration",
+      "runtime": "lua",
+      "timeoutMs": 60000,
+      "fixture": {
+        "modules": [
+          {
+            "name": "SkyrimSE.exe",
+            "size": 262144
+          }
+        ]
+      },
+      "steps": [
+        { "kind": "lua", "entryFile": "tests/smoke.lua", "entrySymbol": "setup" },
+        { "kind": "toggle", "widgetId": "skyrimse.studio/achievement-enabler", "enabled": true },
+        { "kind": "toggle", "widgetId": "skyrimse.studio/unlimited-enchantments", "enabled": true },
+        { "kind": "toggle", "widgetId": "skyrimse.studio/learn-all-enchantments", "enabled": true },
+        { "kind": "toggle", "widgetId": "skyrimse.studio/unbreakable-lockpicks", "enabled": true },
+        { "kind": "toggle", "widgetId": "skyrimse.studio/infinite-arrows", "enabled": true },
+        { "kind": "toggle", "widgetId": "skyrimse.studio/infinite-weapon-charge", "enabled": true },
+        { "kind": "action", "widgetId": "skyrimse.studio/player-damage-mult", "value": 5.0 },
+        { "kind": "action", "widgetId": "skyrimse.studio/enemy-damage-mult", "value": 0.25 },
+        { "kind": "action", "widgetId": "skyrimse.studio/skill-xp-mult", "value": 10.0 },
+        { "kind": "toggle", "widgetId": "skyrimse.studio/native-god-mode", "enabled": true },
+        { "kind": "toggle", "widgetId": "skyrimse.studio/native-immortal-mode", "enabled": true },
+        { "kind": "toggle", "widgetId": "skyrimse.studio/undetectable-ai", "enabled": true },
+        { "kind": "toggle", "widgetId": "skyrimse.studio/background-active", "enabled": true },
+        { "kind": "lua", "entryFile": "tests/smoke.lua", "entrySymbol": "verify_native_on" },
+        { "kind": "action", "widgetId": "skyrimse.studio/full-restore" },
+        { "kind": "action", "widgetId": "skyrimse.studio/add-septims", "value": 50000 },
+        { "kind": "action", "widgetId": "skyrimse.studio/add-dragon-souls", "value": 10 },
+        { "kind": "action", "widgetId": "skyrimse.studio/set-player-level", "value": 50 },
+        { "kind": "action", "widgetId": "skyrimse.studio/workshop-boost", "value": "+100 Safe Boost" },
+        { "kind": "action", "widgetId": "skyrimse.studio/world-timescale", "value": "Slow Realistic (6x)" },
+        { "kind": "toggle", "widgetId": "skyrimse.studio/zero-sprint-stamina", "enabled": true },
+        { "kind": "toggle", "widgetId": "skyrimse.studio/freeze-cold-need", "enabled": true },
+        { "kind": "lua", "entryFile": "tests/smoke.lua", "entrySymbol": "verify_commands_and_gmst" },
+        {
+          "kind": "surfaceCommand",
+          "surfaceId": "skyrimse.studio/armory-spawner",
+          "commandAlias": "item.spawn",
+          "arguments": { "formIds": ["0004E4EE"], "quantity": 1 }
+        },
+        {
+          "kind": "surfaceCommand",
+          "surfaceId": "skyrimse.studio/perks-magic",
+          "commandAlias": "perks.add",
+          "arguments": { "formIds": ["000BE127"] }
+        },
+        {
+          "kind": "surfaceCommand",
+          "surfaceId": "skyrimse.studio/perks-magic",
+          "commandAlias": "shouts.all",
+          "arguments": {}
+        },
+        {
+          "kind": "surfaceCommand",
+          "surfaceId": "skyrimse.studio/world-rescue",
+          "commandAlias": "ach.unlock",
+          "arguments": { "id": 42 }
+        },
+        {
+          "kind": "surfaceCommand",
+          "surfaceId": "skyrimse.studio/world-rescue",
+          "commandAlias": "wp.save",
+          "arguments": { "name": "Whiterun" }
+        },
+        {
+          "kind": "surfaceCommand",
+          "surfaceId": "skyrimse.studio/engine-inspector",
+          "commandAlias": "av.set",
+          "arguments": { "av": "smithing", "value": 100 }
+        },
+        { "kind": "lua", "entryFile": "tests/smoke.lua", "entrySymbol": "verify_surface_and_ach" },
+        { "kind": "lua", "entryFile": "tests/smoke.lua", "entrySymbol": "stop_pump" },
+        { "kind": "cleanup" },
+        { "kind": "lua", "entryFile": "tests/smoke.lua", "entrySymbol": "verify_restored" }
+      ]
+    }
+  ]
+}
