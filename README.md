@@ -7,7 +7,8 @@ Includes a **Live Mod Item Browser** that scans your active `.esm / .esp / .esl`
 [![Skyrim Special Edition and Anniversary Edition 1.6.1170 zero-SKSE trainer and 888-feature Cheat Engine table banner](assets/banner.jpg)](https://youtu.be/ol3rsYw3TXY)
 
 - **Watch Live Demo:** [Stacking 10+ Enchantments on a Lv.1 Iron Dagger in Skyrim (No SKSE) (YouTube)](https://youtu.be/ol3rsYw3TXY)
-- **One-Click Desktop Trainer (Hexinton Mod):** https://www.hexinton.com
+- **Official Skyrim SE Mod Page (Hexinton Mod):** https://hexinton.com/mods/83fdfb40-876d-4061-9140-b8dab9e5556b
+- **Hexinton Mod Home:** https://www.hexinton.com
 - **Direct `.CT` Download (Releases):** [Download Skyrim_SE_AE_Cheat_Table_888_Features.CT (v3.0.0)](../../releases)
 - **Discord Support & Mod Requests:** https://discord.gg/fpJQhEbtHB
 - **Supported Game:** [Skyrim Special Edition on Steam (AppID 489830)](https://store.steampowered.com/app/489830/The_Elder_Scrolls_V_Skyrim_Special_Edition/)
@@ -58,7 +59,7 @@ Includes a **Live Mod Item Browser** that scans your active `.esm / .esp / .esl`
 ## Installation and Usage
 
 ### Method 1 — Hexinton Mod Desktop App (Auto-Updated)
-1. Download **[Hexinton Mod](https://www.hexinton.com)** for Windows PC.
+1. Download the **[Skyrim SE Trainer on Hexinton Mod](https://hexinton.com/mods/83fdfb40-876d-4061-9140-b8dab9e5556b)** for Windows PC.
 2. Select **The Elder Scrolls V: Skyrim Special Edition** and click **Play**.
 3. Toggle cheats, search modded items, and adjust multipliers live without installing SKSE or Cheat Engine.
 
