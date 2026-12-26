@@ -4,8 +4,9 @@ A **Windows PC trainer, mod package, and 888-feature Cheat Engine table (`.CT`) 
 
 Includes a **Live Mod Item Browser** that scans your active `.esm / .esp / .esl` load order directly in memory, a zero-SKSE **Achievement Enabler** (clears the `[M]` modded save flag), **Free Crafting**, **Unlimited Multi-Enchantments**, a **3,619 GMST Engine Settings Editor**, **Survival Mode Decoupling**, and **all 273 Skill, Vampire Lord, and Werewolf Perks**.
 
-![Skyrim Special Edition and Anniversary Edition 1.6.1170 zero-SKSE trainer and 888-feature Cheat Engine table banner](assets/banner.jpg)
+[![Skyrim Special Edition and Anniversary Edition 1.6.1170 zero-SKSE trainer and 888-feature Cheat Engine table banner](assets/banner.jpg)](https://youtu.be/ol3rsYw3TXY)
 
+- **Watch Live Demo:** [Stacking 10+ Enchantments on a Lv.1 Iron Dagger in Skyrim (No SKSE) (YouTube)](https://youtu.be/ol3rsYw3TXY)
 - **One-Click Desktop Trainer (Hexinton Mod):** https://www.hexinton.com
 - **Direct `.CT` Download (Releases):** [Download Skyrim_SE_AE_Cheat_Table_888_Features.CT (v3.0.0)](../../releases)
 - **Discord Support & Mod Requests:** https://discord.gg/fpJQhEbtHB
